@@ -1,0 +1,49 @@
+Loading model pair (config='mixed_3b')...
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:01<08:59,  1.24s/it]Loading weights:  34%|███▍      | 147/434 [00:01<00:01, 147.55it/s]Loading weights:  50%|█████     | 217/434 [00:01<00:01, 130.31it/s]Loading weights:  60%|██████    | 261/434 [00:02<00:01, 103.39it/s]Loading weights:  67%|██████▋   | 290/434 [00:03<00:01, 97.59it/s] Loading weights:  72%|███████▏  | 312/434 [00:03<00:01, 84.56it/s]Loading weights:  76%|███████▌  | 328/434 [00:03<00:01, 66.03it/s]Loading weights:  81%|████████  | 352/434 [00:04<00:01, 78.00it/s]Loading weights:  84%|████████▍ | 366/434 [00:04<00:00, 77.13it/s]Loading weights:  87%|████████▋ | 378/434 [00:04<00:00, 78.77it/s]Loading weights:  90%|████████▉ | 389/434 [00:04<00:00, 76.78it/s]Loading weights:  92%|█████████▏| 400/434 [00:04<00:00, 75.39it/s]Loading weights:  95%|█████████▍| 411/434 [00:04<00:00, 79.15it/s]Loading weights:  97%|█████████▋| 423/434 [00:05<00:00, 73.21it/s]Loading weights: 100%|██████████| 434/434 [00:05<00:00, 85.33it/s]
+Running baseline (30 prompts, 2 warmup)...
+  [mixed_3b/baseline] 5/30 prompts
+  [mixed_3b/baseline] 10/30 prompts
+  [mixed_3b/baseline] 15/30 prompts
+  [mixed_3b/baseline] 20/30 prompts
+  [mixed_3b/baseline] 25/30 prompts
+  [mixed_3b/baseline] 30/30 prompts
+Running speculative K=4 (30 prompts, 2 warmup)...
+  [mixed_3b/K=4] 5/30 prompts
+  [mixed_3b/K=4] 10/30 prompts
+  [mixed_3b/K=4] 15/30 prompts
+  [mixed_3b/K=4] 20/30 prompts
+  [mixed_3b/K=4] 25/30 prompts
+  [mixed_3b/K=4] 30/30 prompts
+Running K-sweep over [1, 2, 4, 6, 8, 10, 12] (10 prompts, 96 max_tokens)...
+  [mixed_3b_sweep/baseline] 5/10 prompts
+  [mixed_3b_sweep/baseline] 10/10 prompts
+  [mixed_3b_sweep/K=1] 5/10 prompts
+  [mixed_3b_sweep/K=1] 10/10 prompts
+  [mixed_3b_sweep/K=2] 5/10 prompts
+  [mixed_3b_sweep/K=2] 10/10 prompts
+  [mixed_3b_sweep/K=4] 5/10 prompts
+  [mixed_3b_sweep/K=4] 10/10 prompts
+  [mixed_3b_sweep/K=6] 5/10 prompts
+  [mixed_3b_sweep/K=6] 10/10 prompts
+  [mixed_3b_sweep/K=8] 5/10 prompts
+  [mixed_3b_sweep/K=8] 10/10 prompts
+  [mixed_3b_sweep/K=10] 5/10 prompts
+  [mixed_3b_sweep/K=10] 10/10 prompts
+  [mixed_3b_sweep/K=12] 5/10 prompts
+  [mixed_3b_sweep/K=12] 10/10 prompts
+Rebuilding results/summary.json...
+
+======================================================================
+mode        K   T     max_toktok/s     std     accept  
+----------------------------------------------------------------------
+baseline    -   0.8   128   16.00     0.71    -       
+speculative 4   0.8   128   25.07     2.59    0.433   
+baseline    -   0.8   96    16.85     0.07    -       
+speculative 1   0.8   96    22.57     1.09    0.697   
+speculative 2   0.8   96    26.03     1.60    0.602   
+speculative 4   0.8   96    25.57     1.93    0.421   
+speculative 6   0.8   96    27.17     4.70    0.378   
+speculative 8   0.8   96    21.46     3.22    0.256   
+speculative 10  0.8   96    17.92     2.71    0.222   
+speculative 12  0.8   96    19.27     4.57    0.228   
+======================================================================

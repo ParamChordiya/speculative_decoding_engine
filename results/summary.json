@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-06T21:25:46.582308+00:00",
+  "generated_at": "2026-07-06T21:51:15.142015+00:00",
   "runs": {
     "all_gguf_baseline_K0_T0.8_20260706T205633Z": {
       "mode": "baseline",
@@ -343,6 +343,696 @@
           "other_s": 0.7621247987844981
         },
         "peak_rss_bytes": 3453681664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_baseline_K0_T0.8_20260706T213856Z": {
+      "mode": "baseline",
+      "config": {
+        "draft": null,
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": null,
+        "temperature": 0.8,
+        "max_tokens": 128,
+        "seed": 0,
+        "n_prompts": 28,
+        "config_name": "mixed_3b"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 16.00408149580554,
+        "tokens_per_s_std": 0.7113696786963719,
+        "ttft_mean_s": 0.2370610833178424,
+        "acceptance_rate": null,
+        "accept_by_position": null,
+        "time_split": {
+          "draft_s": 0,
+          "verify_s": 0,
+          "sampling_s": 0,
+          "other_s": 179.5879603329522
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_speculative_K4_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 4,
+        "temperature": 0.8,
+        "max_tokens": 128,
+        "seed": 0,
+        "n_prompts": 28,
+        "config_name": "mixed_3b"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 25.074105245624555,
+        "tokens_per_s_std": 2.5857922794913386,
+        "ttft_mean_s": 0.3892090431462358,
+        "acceptance_rate": 0.43334870848708484,
+        "accept_by_position": [
+          0.6642066420664207,
+          0.4797047970479705,
+          0.3477859778597786,
+          0.24169741697416974
+        ],
+        "time_split": {
+          "draft_s": 36.946784052444855,
+          "verify_s": 69.14627180545358,
+          "sampling_s": 2.5712356741714757,
+          "other_s": 8.153380342002492
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z": {
+      "mode": "baseline",
+      "config": {
+        "draft": null,
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": null,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 16.846852162819737,
+        "tokens_per_s_std": 0.06899863721758395,
+        "ttft_mean_s": 0.11691371338019962,
+        "acceptance_rate": null,
+        "accept_by_position": null,
+        "time_split": {
+          "draft_s": 0,
+          "verify_s": 0,
+          "sampling_s": 0,
+          "other_s": 45.58791995604406
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K10_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 10,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 17.91927592988889,
+        "tokens_per_s_std": 2.7114522726433536,
+        "ttft_mean_s": 0.3253576406314096,
+        "acceptance_rate": 0.2220408163265306,
+        "accept_by_position": [
+          0.7142857142857143,
+          0.4775510204081633,
+          0.3306122448979592,
+          0.22040816326530613,
+          0.13877551020408163,
+          0.09795918367346938,
+          0.07346938775510205,
+          0.06938775510204082,
+          0.061224489795918366,
+          0.036734693877551024
+        ],
+        "time_split": {
+          "draft_s": 20.548364081449108,
+          "verify_s": 21.281342421774752,
+          "sampling_s": 0.8140823639696464,
+          "other_s": 1.2622343017719686
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K12_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 12,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 19.271193154435778,
+        "tokens_per_s_std": 4.569758101175771,
+        "ttft_mean_s": 0.3396195989989792,
+        "acceptance_rate": 0.22769953051643194,
+        "accept_by_position": [
+          0.7089201877934272,
+          0.47417840375586856,
+          0.36619718309859156,
+          0.3145539906103286,
+          0.24413145539906103,
+          0.18309859154929578,
+          0.14084507042253522,
+          0.0892018779342723,
+          0.07042253521126761,
+          0.056338028169014086,
+          0.046948356807511735,
+          0.03755868544600939
+        ],
+        "time_split": {
+          "draft_s": 21.58923699115985,
+          "verify_s": 18.682192461943487,
+          "sampling_s": 0.8009503720677458,
+          "other_s": 1.2404489257896785
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K1_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 1,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 22.573005342028672,
+        "tokens_per_s_std": 1.086666178429697,
+        "ttft_mean_s": 0.2508480311225867,
+        "acceptance_rate": 0.6967032967032967,
+        "accept_by_position": [
+          0.6967032967032967
+        ],
+        "time_split": {
+          "draft_s": 4.290625345776789,
+          "verify_s": 27.447613870433997,
+          "sampling_s": 0.9118655776837841,
+          "other_s": 1.4541542051301803
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K2_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 2,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 26.02928236695397,
+        "tokens_per_s_std": 1.5978956864191864,
+        "ttft_mean_s": 0.22638333325448912,
+        "acceptance_rate": 0.6022727272727273,
+        "accept_by_position": [
+          0.6960227272727273,
+          0.5085227272727273
+        ],
+        "time_split": {
+          "draft_s": 6.335871920106001,
+          "verify_s": 21.28605020500254,
+          "sampling_s": 0.7678927930246573,
+          "other_s": 1.221801370877074
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K4_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 4,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 25.569224233455323,
+        "tokens_per_s_std": 1.9339393049013087,
+        "ttft_mean_s": 0.2533685937523842,
+        "acceptance_rate": 0.421280276816609,
+        "accept_by_position": [
+          0.6782006920415224,
+          0.4532871972318339,
+          0.3217993079584775,
+          0.23183391003460208
+        ],
+        "time_split": {
+          "draft_s": 10.20235699787736,
+          "verify_s": 17.938709402951645,
+          "sampling_s": 0.7646653830597643,
+          "other_s": 1.2906354241422378
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K6_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 6,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 27.16582467292409,
+        "tokens_per_s_std": 4.702656995044076,
+        "ttft_mean_s": 0.266463510622998,
+        "acceptance_rate": 0.37815126050420167,
+        "accept_by_position": [
+          0.7058823529411765,
+          0.5504201680672269,
+          0.37815126050420167,
+          0.2815126050420168,
+          0.19747899159663865,
+          0.15546218487394958
+        ],
+        "time_split": {
+          "draft_s": 12.079979796893895,
+          "verify_s": 15.168345001409762,
+          "sampling_s": 0.638062374520814,
+          "other_s": 1.2300972041557543
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_3b_sweep_speculative_K8_T0.8_20260706T213856Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-3B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 8,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_3b_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 21.46447943362969,
+        "tokens_per_s_std": 3.22447809824938,
+        "ttft_mean_s": 0.29096524500346277,
+        "acceptance_rate": 0.2558139534883721,
+        "accept_by_position": [
+          0.6589147286821705,
+          0.437984496124031,
+          0.29457364341085274,
+          0.21705426356589147,
+          0.16666666666666666,
+          0.11627906976744186,
+          0.08139534883720931,
+          0.07364341085271318
+        ],
+        "time_split": {
+          "draft_s": 17.45294103908236,
+          "verify_s": 17.165354368073167,
+          "sampling_s": 0.7573295530455653,
+          "other_s": 1.2810986657859758
+        },
+        "peak_rss_bytes": 5617172480,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_baseline_K0_T0.8_20260706T213140Z": {
+      "mode": "baseline",
+      "config": {
+        "draft": null,
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": null,
+        "temperature": 0.8,
+        "max_tokens": 128,
+        "seed": 0,
+        "n_prompts": 28,
+        "config_name": "mixed"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 26.38365203054229,
+        "tokens_per_s_std": 2.7046403248200632,
+        "ttft_mean_s": 0.18685340039415418,
+        "acceptance_rate": null,
+        "accept_by_position": null,
+        "time_split": {
+          "draft_s": 0,
+          "verify_s": 0,
+          "sampling_s": 0,
+          "other_s": 91.24987266698736
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_speculative_K4_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 4,
+        "temperature": 0.8,
+        "max_tokens": 128,
+        "seed": 0,
+        "n_prompts": 28,
+        "config_name": "mixed"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 36.90763697750401,
+        "tokens_per_s_std": 6.530138770222958,
+        "ttft_mean_s": 0.267808306682647,
+        "acceptance_rate": 0.5104665071770335,
+        "accept_by_position": [
+          0.7452153110047847,
+          0.5574162679425837,
+          0.41148325358851673,
+          0.3277511961722488
+        ],
+        "time_split": {
+          "draft_s": 28.435647609410807,
+          "verify_s": 30.079639009723905,
+          "sampling_s": 1.8603725549182855,
+          "other_s": 5.596345411933726
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_baseline_K0_T0.8_20260706T213140Z": {
+      "mode": "baseline",
+      "config": {
+        "draft": null,
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": null,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 28.131029391190197,
+        "tokens_per_s_std": 0.4251116632617542,
+        "ttft_mean_s": 0.07130219812461291,
+        "acceptance_rate": null,
+        "accept_by_position": null,
+        "time_split": {
+          "draft_s": 0,
+          "verify_s": 0,
+          "sampling_s": 0,
+          "other_s": 26.56119029200636
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K10_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 10,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 26.921698761018824,
+        "tokens_per_s_std": 5.107249694428327,
+        "ttft_mean_s": 0.23991211962129455,
+        "acceptance_rate": 0.27740384615384617,
+        "accept_by_position": [
+          0.7211538461538461,
+          0.5096153846153846,
+          0.39903846153846156,
+          0.27403846153846156,
+          0.21634615384615385,
+          0.1875,
+          0.15384615384615385,
+          0.1201923076923077,
+          0.11057692307692307,
+          0.08173076923076923
+        ],
+        "time_split": {
+          "draft_s": 17.286171077779727,
+          "verify_s": 10.636420661379816,
+          "sampling_s": 0.6342770007904619,
+          "other_s": 0.827893717068946
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K12_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 12,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 25.0624784383781,
+        "tokens_per_s_std": 2.5261755269781556,
+        "ttft_mean_s": 0.27800676011975156,
+        "acceptance_rate": 0.2710573476702509,
+        "accept_by_position": [
+          0.7903225806451613,
+          0.6075268817204301,
+          0.45161290322580644,
+          0.3387096774193548,
+          0.2903225806451613,
+          0.1989247311827957,
+          0.1774193548387097,
+          0.13978494623655913,
+          0.10215053763440861,
+          0.06989247311827956,
+          0.04838709677419355,
+          0.03763440860215054
+        ],
+        "time_split": {
+          "draft_s": 18.80004349409137,
+          "verify_s": 10.582392673881259,
+          "sampling_s": 0.6376675740175415,
+          "other_s": 0.9266936329950113
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K1_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 1,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 32.422604695542795,
+        "tokens_per_s_std": 2.085855139502487,
+        "ttft_mean_s": 0.16128221874532755,
+        "acceptance_rate": 0.744343891402715,
+        "accept_by_position": [
+          0.744343891402715
+        ],
+        "time_split": {
+          "draft_s": 5.329191573197022,
+          "verify_s": 16.535599592287326,
+          "sampling_s": 0.9729918636730872,
+          "other_s": 0.9492606798303314
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K2_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 2,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 42.22107727089883,
+        "tokens_per_s_std": 2.587679267833831,
+        "ttft_mean_s": 0.15001301037409576,
+        "acceptance_rate": 0.6940993788819876,
+        "accept_by_position": [
+          0.7950310559006211,
+          0.593167701863354
+        ],
+        "time_split": {
+          "draft_s": 5.717507252964424,
+          "verify_s": 10.874532037996687,
+          "sampling_s": 0.6657345471612643,
+          "other_s": 0.7955070777970832
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K4_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 4,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 43.020977883442015,
+        "tokens_per_s_std": 4.610933215270932,
+        "ttft_mean_s": 0.16457236475253012,
+        "acceptance_rate": 0.5384615384615384,
+        "accept_by_position": [
+          0.7732793522267206,
+          0.5789473684210527,
+          0.44534412955465585,
+          0.3562753036437247
+        ],
+        "time_split": {
+          "draft_s": 8.357565200189129,
+          "verify_s": 8.331694052758394,
+          "sampling_s": 0.5715510802692734,
+          "other_s": 0.7921101267857011
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K6_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 6,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 37.27983183899756,
+        "tokens_per_s_std": 2.751724867362443,
+        "ttft_mean_s": 0.186434349121555,
+        "acceptance_rate": 0.41889880952380953,
+        "accept_by_position": [
+          0.71875,
+          0.59375,
+          0.45535714285714285,
+          0.33482142857142855,
+          0.23660714285714285,
+          0.17410714285714285
+        ],
+        "time_split": {
+          "draft_s": 11.204405048803892,
+          "verify_s": 8.118697114929091,
+          "sampling_s": 0.591231842932757,
+          "other_s": 0.8035214093106333
+        },
+        "peak_rss_bytes": 4063985664,
+        "peak_vram_bytes": null
+      }
+    },
+    "mixed_sweep_speculative_K8_T0.8_20260706T213140Z": {
+      "mode": "speculative",
+      "config": {
+        "draft": "Qwen/Qwen2.5-0.5B-Instruct-GGUF/qwen2.5-0.5b-instruct-q8_0.gguf[gguf/ngl=-1]",
+        "target": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+        "backend": "QuantizedModel->HFModel",
+        "K": 8,
+        "temperature": 0.8,
+        "max_tokens": 96,
+        "seed": 0,
+        "n_prompts": 8,
+        "config_name": "mixed_sweep"
+      },
+      "aggregate": {
+        "tokens_per_s_mean": 37.11922958654971,
+        "tokens_per_s_std": 5.00272997519886,
+        "ttft_mean_s": 0.2091595937490638,
+        "acceptance_rate": 0.39906417112299464,
+        "accept_by_position": [
+          0.7700534759358288,
+          0.6470588235294118,
+          0.47058823529411764,
+          0.3850267379679144,
+          0.32085561497326204,
+          0.25133689839572193,
+          0.19786096256684493,
+          0.1497326203208556
+        ],
+        "time_split": {
+          "draft_s": 12.560231333074626,
+          "verify_s": 7.090889837068971,
+          "sampling_s": 0.5390678277472034,
+          "other_s": 0.8147596670605708
+        },
+        "peak_rss_bytes": 4063985664,
         "peak_vram_bytes": null
       }
     },
@@ -1127,6 +1817,182 @@
       "speedup": 0.4426203711389392
     },
     {
+      "config_name": "mixed_3b",
+      "temperature": 0.8,
+      "max_tokens": 128,
+      "K": 4,
+      "speculative_run_id": "mixed_3b_speculative_K4_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 25.074105245624555,
+      "baseline_run_id": "mixed_3b_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.00408149580554,
+      "speedup": 1.5667319147428829
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 10,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K10_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 17.91927592988889,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.0636572195627112
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 12,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K12_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 19.271193154435778,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.1439046872487226
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 1,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K1_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 22.573005342028672,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.339894546700321
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 2,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K2_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 26.02928236695397,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.5450531716779385
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 4,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K4_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 25.569224233455323,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.5177449167557533
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 6,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K6_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 27.16582467292409,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.6125163567872858
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 8,
+      "speculative_run_id": "mixed_3b_sweep_speculative_K8_T0.8_20260706T213856Z",
+      "speculative_tokens_per_s": 21.46447943362969,
+      "baseline_run_id": "mixed_3b_sweep_baseline_K0_T0.8_20260706T213856Z",
+      "baseline_tokens_per_s": 16.846852162819737,
+      "speedup": 1.2740943664835414
+    },
+    {
+      "config_name": "mixed",
+      "temperature": 0.8,
+      "max_tokens": 128,
+      "K": 4,
+      "speculative_run_id": "mixed_speculative_K4_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 36.90763697750401,
+      "baseline_run_id": "mixed_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 26.38365203054229,
+      "speedup": 1.398882798134956
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 10,
+      "speculative_run_id": "mixed_sweep_speculative_K10_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 26.921698761018824,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 0.9570107935492009
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 12,
+      "speculative_run_id": "mixed_sweep_speculative_K12_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 25.0624784383781,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 0.8909193506522347
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 1,
+      "speculative_run_id": "mixed_sweep_speculative_K1_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 32.422604695542795,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 1.1525566393136184
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 2,
+      "speculative_run_id": "mixed_sweep_speculative_K2_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 42.22107727089883,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 1.5008721040304775
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 4,
+      "speculative_run_id": "mixed_sweep_speculative_K4_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 43.020977883442015,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 1.52930691888989
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 6,
+      "speculative_run_id": "mixed_sweep_speculative_K6_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 37.27983183899756,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 1.3252210333501873
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 8,
+      "speculative_run_id": "mixed_sweep_speculative_K8_T0.8_20260706T213140Z",
+      "speculative_tokens_per_s": 37.11922958654971,
+      "baseline_run_id": "mixed_sweep_baseline_K0_T0.8_20260706T213140Z",
+      "baseline_tokens_per_s": 28.131029391190197,
+      "speedup": 1.3195119549437586
+    },
+    {
       "config_name": "primary",
       "temperature": 0.8,
       "max_tokens": 128,
@@ -1312,6 +2178,24 @@
       "run_id": "all_gguf_sweep_speculative_K1_T0.8_20260706T205633Z",
       "tokens_per_s_mean": 64.90762923898328,
       "speedup": 0.8317323712895531
+    },
+    {
+      "config_name": "mixed_3b_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 6,
+      "run_id": "mixed_3b_sweep_speculative_K6_T0.8_20260706T213856Z",
+      "tokens_per_s_mean": 27.16582467292409,
+      "speedup": 1.6125163567872858
+    },
+    {
+      "config_name": "mixed_sweep",
+      "temperature": 0.8,
+      "max_tokens": 96,
+      "K": 4,
+      "run_id": "mixed_sweep_speculative_K4_T0.8_20260706T213140Z",
+      "tokens_per_s_mean": 43.020977883442015,
+      "speedup": 1.52930691888989
     },
     {
       "config_name": "primary_sweep",

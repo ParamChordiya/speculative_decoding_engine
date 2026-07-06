@@ -127,7 +127,10 @@ def _split_headline_and_sweep(summary: dict):
 # 1. throughput vs K
 # ---------------------------------------------------------------------------
 def plot_throughput_vs_k(results_dir: str = "results") -> Optional[str]:
-    """tokens/sec vs K from the sweep runs, baseline as a horizontal reference."""
+    """Speedup (speculative / baseline tokens-per-sec) vs K for EVERY sweep
+    config, against a 1.0x reference line. Normalizing by each config's own
+    baseline puts configs with very different absolute throughputs on one
+    readable chart."""
     results_path = Path(results_dir)
     summary = _load_json(results_path / "summary.json")
     if not summary or not summary.get("optimal_k"):
@@ -139,46 +142,59 @@ def plot_throughput_vs_k(results_dir: str = "results") -> Optional[str]:
         print("plot_throughput_vs_k: skipping (no results/summary.json sweep data)")
         return None
 
-    # One K-sweep group per figure; pick deterministically if more than one.
-    key = sorted(sweep_groups, key=lambda k: (k[0] or ""))[0]
-    config_name = key[0]
-    entries = sorted(sweep_groups[key], key=lambda e: e.get("K") or 0)
-    ks = [e["K"] for e in entries]
-    tps = [e["speculative_tokens_per_s"] for e in entries]
-    baseline_tps = entries[0].get("baseline_tokens_per_s") if entries else None
-    optimal_k = optimal_by_key.get(key, {}).get("K")
-
-    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=DPI)
+    palette = [BLUE, AQUA, YELLOW, GREEN, VIOLET, GRAY]
+    fig, ax = plt.subplots(figsize=(7.5, 5), dpi=DPI)
     _style_axes(ax)
-    ax.plot(ks, tps, color=BLUE, linewidth=2, marker="o", markersize=7,
-             markerfacecolor=BLUE, markeredgecolor=SURFACE, markeredgewidth=1.5,
-             label="Speculative (K sweep)", zorder=3)
 
-    if baseline_tps is not None:
-        ax.axhline(baseline_tps, color=GRAY, linewidth=2, linestyle="--",
-                    label="Baseline (autoregressive)", zorder=2)
+    all_ks: set = set()
+    best = None  # (speedup, K, config_name) across all sweep groups
+    # Draw best-speedup config first in the legend by sorting groups by their
+    # peak speedup, descending.
+    def _group_peak(key):
+        entries = [e for e in sweep_groups[key]
+                   if isinstance(e.get("speedup"), (int, float))]
+        return max((e["speedup"] for e in entries), default=0.0)
 
-    # Headroom above the highest point so the optimal-K annotation never
-    # collides with the title (render-and-look check from the dataviz skill).
+    for ci, key in enumerate(sorted(sweep_groups, key=_group_peak, reverse=True)):
+        config_name = (key[0] or "?").removesuffix("_sweep")
+        entries = sorted(sweep_groups[key], key=lambda e: e.get("K") or 0)
+        pts = [(e["K"], e["speedup"]) for e in entries
+               if isinstance(e.get("speedup"), (int, float)) and e.get("K")]
+        if not pts:
+            continue
+        ks = [p[0] for p in pts]
+        sp = [p[1] for p in pts]
+        all_ks.update(ks)
+        color = palette[ci % len(palette)]
+        ax.plot(ks, sp, color=color, linewidth=2, marker="o", markersize=6,
+                markerfacecolor=color, markeredgecolor=SURFACE, markeredgewidth=1.2,
+                label=config_name, zorder=3)
+        gi = max(range(len(sp)), key=lambda i: sp[i])
+        if best is None or sp[gi] > best[0]:
+            best = (sp[gi], ks[gi], config_name)
+
+    ax.axhline(1.0, color=INK_MUTED, linewidth=1.5, linestyle="--", zorder=2)
+    ax.text(0.995, 1.0, "baseline (1.0×)", transform=ax.get_yaxis_transform(),
+            ha="right", va="bottom", fontsize=9, color=INK_MUTED)
+
+    # Headroom so the best-point annotation never collides with the title.
     ymin, ymax = ax.get_ylim()
-    ax.set_ylim(ymin, ymax + (ymax - ymin) * 0.2)
+    ax.set_ylim(min(ymin, 0.0), ymax + (ymax - ymin) * 0.18)
 
-    if optimal_k is not None and optimal_k in ks:
-        idx = ks.index(optimal_k)
+    if best is not None:
         ax.annotate(
-            f"optimal K={optimal_k}\n{tps[idx]:.1f} tok/s",
-            xy=(optimal_k, tps[idx]), xytext=(0, 14), textcoords="offset points",
-            ha="center", fontsize=10, color=INK_PRIMARY,
+            f"best: {best[0]:.2f}× at K={best[1]} ({best[2]})",
+            xy=(best[1], best[0]), xytext=(10, 12), textcoords="offset points",
+            ha="left", fontsize=10, color=INK_PRIMARY,
             arrowprops=dict(arrowstyle="-", color=INK_MUTED, linewidth=1),
         )
 
     ax.set_xlabel("K (draft tokens per round)")
-    ax.set_ylabel("Tokens / second")
-    ax.set_title("Throughput vs K", pad=14)
-    ax.text(0.5, 1.1, f"config `{config_name}`", transform=ax.transAxes, ha="center",
-            va="bottom", fontsize=9.5, color=INK_MUTED)
-    ax.set_xticks(ks)
-    ax.legend(frameon=False, loc="best")
+    ax.set_ylabel("Speedup vs autoregressive baseline (×)")
+    ax.set_title("Speculative speedup vs K, by config", pad=10)
+    ax.set_xticks(sorted(all_ks))
+    ax.legend(frameon=False, loc="lower right", fontsize=9.5, title="config",
+              title_fontsize=9.5)
     fig.tight_layout()
 
     out = _figures_dir(results_dir) / "throughput_vs_k.png"
@@ -271,6 +287,7 @@ def plot_speedup_bar(results_dir: str = "results") -> Optional[str]:
     if not speedups:
         print("plot_speedup_bar: skipping (no standalone run has a matching baseline)")
         return None
+    speedups.sort(key=lambda e: -(e.get("speedup") or 0))
 
     configs = [e["config_name"] for e in speedups]
     base_vals = [e["baseline_tokens_per_s"] for e in speedups]
@@ -317,7 +334,8 @@ def _pick_representative_entry(summary: dict) -> Optional[dict]:
     """
     headline, sweep_groups, optimal_by_key = _split_headline_and_sweep(summary)
     if headline:
-        return headline[0]
+        # Feature the best-speedup standalone run (ties broken deterministically).
+        return max(headline, key=lambda e: (e.get("speedup") or 0, e.get("config_name") or ""))
     for key in sorted(sweep_groups, key=lambda k: (k[0] or "")):
         optimal = optimal_by_key.get(key)
         if not optimal:
@@ -365,20 +383,28 @@ def plot_latency_breakdown(results_dir: str = "results") -> Optional[str]:
     fig, ax = plt.subplots(figsize=(6.5, 4.5), dpi=DPI)
     _style_axes(ax)
 
-    bar_labels = ["Speculative", "Baseline"]
-    bottoms = [0.0, 0.0]
+    # Speculative: stacked phases. Baseline: one gray bar -- its whole wall
+    # time is single-token target decode (no draft/verify/sampling phases),
+    # so phase colors on it would be misleading.
+    bottom = 0.0
     for phase in phases:
-        vals = [spec_split.get(phase, 0.0), base_split.get(phase, 0.0)]
-        ax.bar(bar_labels, vals, bottom=bottoms, width=0.5, color=colors[phase],
-               label=labels[phase], zorder=3)
-        bottoms = [b + v for b, v in zip(bottoms, vals)]
+        v = spec_split.get(phase, 0.0)
+        ax.bar(["Speculative"], [v], bottom=[bottom], width=0.5,
+               color=colors[phase], label=labels[phase], zorder=3)
+        bottom += v
+    base_total = sum(base_split.get(p, 0.0) for p in phases)
+    ax.bar(["Baseline"], [base_total], width=0.5, color=GRAY,
+           label="single-token decode", zorder=3)
 
-    for i, total in enumerate(bottoms):
+    for i, total in enumerate([bottom, base_total]):
         ax.annotate(f"{total * 1000:.1f} ms/token", xy=(i, total), xytext=(0, 4),
                     textcoords="offset points", ha="center", fontsize=10, color=INK_PRIMARY)
 
+    config_name = (spec_run.get("config", {}) or {}).get("config_name", "?")
     ax.set_ylabel("Seconds / generated token")
-    ax.set_title("Latency breakdown (per token)")
+    ax.set_title("Latency breakdown (per token)", pad=14)
+    ax.text(0.5, 1.1, f"config `{config_name}`", transform=ax.transAxes, ha="center",
+            va="bottom", fontsize=9.5, color=INK_MUTED)
     ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.tight_layout()
 
@@ -423,7 +449,7 @@ def plot_token_frequency_overlay(results_dir: str = "results") -> Optional[str]:
     chi2 = equivalence.get("chi2")
     dof = equivalence.get("dof")
     p_value = equivalence.get("p_value")
-    kl = equivalence.get("symmetric_kl")
+    kl = equivalence.get("kl_sym", equivalence.get("symmetric_kl"))
     text = (
         f"chi2 = {chi2:.2f}\n" if isinstance(chi2, (int, float)) else "chi2 = n/a\n"
     )
@@ -431,7 +457,10 @@ def plot_token_frequency_overlay(results_dir: str = "results") -> Optional[str]:
     text += (
         f"p = {p_value:.4f}\n" if isinstance(p_value, (int, float)) else "p = n/a\n"
     )
-    text += f"symmetric KL = {kl:.6f}" if isinstance(kl, (int, float)) else "symmetric KL = n/a"
+    text += (
+        f"sym. KL (add-0.5 smoothed) = {kl:.4f}"
+        if isinstance(kl, (int, float)) else "symmetric KL = n/a"
+    )
     ax.text(
         0.98, 0.98, text, transform=ax.transAxes, ha="right", va="top", fontsize=9.5,
         color=INK_PRIMARY,

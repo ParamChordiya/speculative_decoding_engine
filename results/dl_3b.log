@@ -1,1 +1,2 @@
-Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  4.67it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 22.43it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  4.67it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 22.43it/s]Fetching 12 files:  50%|█████     | 6/12 [00:20<00:00, 22.43it/s]Fetching 12 files:  58%|█████▊    | 7/12 [02:03<02:03, 24.64s/it]Fetching 12 files: 100%|██████████| 12/12 [02:03<00:00, 10.26s/it]
+/Users/param/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1

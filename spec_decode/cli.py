@@ -71,7 +71,10 @@ def generate(prompt: str, config: str, k: int, temperature: float, max_tokens: i
         interfaces.SRC_BONUS: "yellow",
     }
 
-    def on_token(token_id: int, text: str, source: str) -> None:
+    def on_token(token_id: int, source: str, text: str) -> None:
+        # Frozen callback contract (interfaces.py): (token_id, source, text_delta).
+        if token_id in pair.stop_token_ids:
+            return  # don't render "<|im_end|>" etc. in the stream
         click.secho(text, fg=color_by_source.get(source, None), nl=False)
         sys.stdout.flush()
 

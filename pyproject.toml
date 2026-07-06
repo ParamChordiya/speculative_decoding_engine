@@ -7,23 +7,22 @@ name = "spec-decode"
 version = "0.1.0"
 description = "Speculative decoding inference engine: draft-then-verify with distribution-preserving rejection sampling"
 requires-python = ">=3.10"
-# NOTE: pins are finalized to exact resolved versions before the final commit
-# (PLAN.md decision 8). Placeholder floors here so `pip install -e .` works
-# during the build.
+# Exact versions this project was built, gated, and benchmarked against
+# (PLAN.md decision 8). All results/ artifacts were produced with these.
 dependencies = [
-    "torch>=2.4",
-    "transformers>=4.45",
-    "huggingface_hub>=0.24",
-    "llama-cpp-python>=0.3",
-    "click>=8.1",
-    "matplotlib>=3.8",
-    "scipy>=1.11",
-    "numpy>=1.26",
-    "psutil>=5.9",
+    "torch==2.12.1",
+    "transformers==5.13.0",
+    "huggingface_hub==1.22.0",
+    "llama-cpp-python==0.3.33",
+    "click==8.4.2",
+    "matplotlib==3.11.0",
+    "scipy==1.18.0",
+    "numpy==2.5.1",
+    "psutil==7.2.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest==9.1.1"]
 
 [project.scripts]
 spec-decode = "spec_decode.cli:main"

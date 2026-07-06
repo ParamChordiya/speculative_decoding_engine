@@ -96,7 +96,9 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 | Model gate, greedy leg | Mac (CPU fp32) | Qwen 0.5B + 1.5B, HF fp32 | PASS: 5/5 exact over ≤200 tokens (batch-invariant backend; see greedy_diagnosis.json) |
 | Main benchmark + K-sweep (primary) | Mac (MPS + Metal) | 0.5B HF fp16 + 1.5B q4_k_m | baseline **73.5±6.3 tok/s**, spec K=4 **24.4 tok/s (0.33x)** — HF/MPS draft step (~30ms) slower than target step (13.6ms); acceptance 0.53 @K=4, monotone 0.76→0.27 over K=1..10 |
 | All-GGUF config + sweep | Mac (Metal) | 0.5B q8_0 + 1.5B q4_k_m | baseline **74.0 tok/s**, spec best **64.9 tok/s @K=1 (0.88x)** — 1.5B target too fast for any draft to pay off; per-round overhead dominates |
-| Stretch config + sweep | Mac (Metal) | 0.5B q8_0 + **7B q4_k_m** | running — the properly-asymmetric pair (target ~30ms/token) |
+| Stretch config + sweep | Mac (Metal) | 0.5B q8_0 + **7B q4_k_m** | baseline 23.2 tok/s, spec best 0.52x — llama.cpp Metal verify cost is ~LINEAR in batch size 2..7 (51/75/165/218 ms for 2/3/5/7 tokens; mat-vec kernels re-read all weights per position; kernel switch at batch≥8 flattens to ~141 ms). Parallel-verify premise broken on this backend; measured + documented |
+| **mixed** config + sweep | Mac (Metal draft + MPS target) | 0.5B q8_0 (llama.cpp) + 1.5B **HF fp16 MPS** | baseline 28.1 tok/s, spec **43.0 @K=4 = 1.53×** (sweep) / 1.40× (main K=4). MPS GEMM verify is parallel-efficient (batch-5 = 1.29× batch-1, microbenched) |
+| **mixed_3b** config + sweep | Mac (Metal draft + MPS target) | 0.5B q8_0 + **3B HF fp16 MPS** | baseline 16.9 tok/s, spec **27.2 @K=6 = 1.61×** (sweep) / **1.57× @K=4** (main). **Local speedup headline** |
 | 8B headline | Colab T4 (scripts/colab_benchmark.py) | Llama-3.2-1B + Llama-3.1-8B-4bit (or ungated Qwen 1.5B+7B) | structured, not run here (no CUDA locally) |
 
 ## TodoList (live)
@@ -116,8 +118,10 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
   - Investigation (scripts/diagnose_greedy.py → results/greedy_diagnosis.json): every divergence is an argmax flip at a near-tie (top1−top2 prob gaps 1.8e-3–5.8e-3); the llama.cpp Metal q4 target's logits differ by ~1e-1 between batched (verify-shaped) and single-token (baseline-shaped) evaluation of the SAME context — batching alone flips the argmax with no speculative machinery involved. The algorithm is exact; the backend is not batch-invariant. HF fp32 CPU measured batch-invariant to 4.3e-5.
   - Fix: greedy exact-match leg now runs on the HF fp32 CPU pair (`--greedy-backend hf_cpu32`, default; recorded in equivalence.json); sampled statistical leg stays on the real quantized pair.
   - **Attempt 2: GATE PASS** — sampled p=0.9756 (chi²=162.5, dof=200, ~9.2k tokens/method, quantized pair); greedy 5/5 exact over 200 tokens (CPU fp32 pair). results/equivalence.json.
-- [ ] Benchmarks: main, K-sweep, all-GGUF config; results/*.json + summary.json
-- [ ] Figures (5+) + rendered architecture diagram
-- [ ] README + markdown report + Colab script
-- [ ] Review pass (opus) → REVIEW.md → re-run gate
-- [ ] Pin exact deps, fresh-venv `pip install -e .` check, final commit + report
+- [x] Benchmarks: 5 configs × (main + K-sweep), 22 run JSONs + summary.json — primary/all_gguf/stretch_7b/mixed/mixed_3b
+- [x] Figures: 5 data figures + architecture.png/svg (dot-rendered); throughput figure reworked to all-config speedup-vs-K; latency baseline bar de-confused; KL annotation fixed
+- [x] README (measured headline: 1.61×@K=6 mixed_3b, gate p=0.9756 + greedy 5/5) + report.md + Colab script
+- [x] CLI streaming demo verified end-to-end (found+fixed on_token arg-order bug in cli.py; stop-token no longer rendered)
+- [x] Pin exact deps (torch 2.12.1 / transformers 5.13.0 / llama-cpp-python 0.3.33 ...)
+- [~] Fresh-venv `pip install -e .` check — running
+- [ ] Review pass (opus) → REVIEW.md → re-run gate → final commit + report
