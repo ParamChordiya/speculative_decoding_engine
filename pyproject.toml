@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spec-decode"
+version = "0.1.0"
+description = "Speculative decoding inference engine: draft-then-verify with distribution-preserving rejection sampling"
+requires-python = ">=3.10"
+# NOTE: pins are finalized to exact resolved versions before the final commit
+# (PLAN.md decision 8). Placeholder floors here so `pip install -e .` works
+# during the build.
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "huggingface_hub>=0.24",
+    "llama-cpp-python>=0.3",
+    "click>=8.1",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "numpy>=1.26",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+spec-decode = "spec_decode.cli:main"
+
+[tool.setuptools]
+py-modules = ["interfaces"]
+
+[tool.setuptools.packages.find]
+include = ["spec_decode*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: needs real model weights / long runtime (deselect with '-m \"not slow\"')",
+]

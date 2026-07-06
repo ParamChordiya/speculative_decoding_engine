@@ -1,0 +1,114 @@
+# PLAN — Speculative Decoding Inference Engine
+
+Autonomous build plan. This file is kept live: decisions, todo state, and "what ran where"
+are updated as work lands.
+
+## Goal
+
+A portfolio-grade speculative decoding engine: draft model proposes K tokens, target model
+verifies them in one forward pass, rejection sampling guarantees the output distribution is
+**provably identical** to sampling the target alone. Correctness is gated by a statistical
+equivalence test (chi-squared + KL over ~10k tokens, plus exact greedy match) before any
+benchmark number is trusted.
+
+## Hardware reality (measured, not assumed)
+
+| | |
+|---|---|
+| Machine | Apple Silicon (arm64), macOS 26.5 |
+| RAM | **18 GB** unified (the brief said 32 GB — sizes below chosen for 18 GB) |
+| Disk free | 78 GB |
+| Python | 3.12.2 (anaconda) → `.venv` |
+| Graphviz `dot` | installed (real diagram rendering) |
+| cmake | missing → llama-cpp-python via prebuilt Metal wheel index, pip-cmake fallback |
+
+## Model pairs
+
+| Role | Model | Backend | Why |
+|---|---|---|---|
+| Local draft (primary) | Qwen2.5-0.5B-Instruct | HF transformers, fp16, MPS | small, same tokenizer as target |
+| Local target (primary) | Qwen2.5-1.5B-Instruct **q4_k_m GGUF** | llama-cpp-python, Metal | quantized target path per spec |
+| Local draft (speed config) | Qwen2.5-0.5B-Instruct **q8_0 GGUF** | llama-cpp-python, Metal | HF-on-MPS per-step latency may eat the speedup; all-GGUF config shows what a fast draft buys. Both configs are measured and reported. |
+| Local target (fallback) | Qwen2.5-1.5B-Instruct | HF fp16 | only if llama.cpp install fails |
+| Colab headline draft | Llama-3.2-1B-Instruct | HF fp16, CUDA | shares Llama-3.1 tokenizer |
+| Colab headline target | Llama-3.1-8B-Instruct | bitsandbytes 4-bit, CUDA | the 8B headline pair |
+
+**Decision — TinyLlama rejected:** the brief suggests TinyLlama-1.1B draft + Llama-3.1-8B
+target, but TinyLlama uses the Llama-2 tokenizer (32,000 vocab) while Llama-3.1 uses 128,256.
+That pair fails the very ModelPair tokenizer validation the brief mandates. Correct headline
+pair: **Llama-3.2-1B + Llama-3.1-8B** (shared tokenizer). Ungated alternative wired into the
+same script: Qwen2.5-1.5B + Qwen2.5-7B-4bit.
+
+## Decisions log
+
+1. Repo root = `/Users/param/Documents/claude_projects/speculative_decoding_engine` (cwd), not a nested `speculative-decoding/` dir.
+2. Hardware is 18 GB, not 32 GB → local pair is 0.5B + 1.5B; 7B-target local stretch run only if memory/time allow.
+3. **All sampling math runs on CPU in float32** with an explicit `torch.Generator` — numerically stable, and bit-reproducible across CUDA/MPS/CPU.
+4. **llama.cpp is fed HF-tokenizer token ids directly** (never llama.cpp's own tokenizer). One tokenizer = one source of truth; ModelPair validates id→text round-trips between backends.
+5. Qwen pads `lm_head` differently across sizes (151936 vs 152064) with an identical tokenizer. Shared sampling width = `min(draft.vocab_size, target.vocab_size)`, validated ≥ `len(tokenizer)`.
+6. Subagents are spawned as `general-purpose` with an explicit per-task model override (custom agent types in `.claude/agents/` register at session start, so they can't be used mid-session; the defs are authored anyway for reuse — see roster).
+7. Prompt set is vendored (100 fixed instruction-style prompts) for offline reproducibility; no dataset download at benchmark time.
+8. `pyproject.toml` dependency pins are finalized (exact `==` versions) after the env resolves, before the final commit; `pip install -e .` re-verified from a fresh venv at the end.
+9. `interfaces.py` is **FROZEN** as of Wave A fan-out. No subagent may edit it. Any change requires the orchestrator to unfreeze, bump all blocks, and note it here. *(Announced frozen: yes.)*
+
+## Subagent roster & model bindings
+
+| Workstream | Block | Model | Rationale |
+|---|---|---|---|
+| sampling | 3 — rejection sampling | **opus** | mathematically critical |
+| models | 1 — model abstraction | sonnet | systems plumbing; KV-cache consistency enforced by tests |
+| core-loop | 2 — draft/verify loop | **opus** | correctness critical (alignment, cache rollback) |
+| benchmark | 4 — harness + equivalence runner | sonnet | scaffolding + metrics |
+| cli-reporting | 5 — CLI, report, plots, diagram | sonnet | scaffolding |
+| code-review | §7 review pass | **opus** | adversarial review, fixes, re-run gate |
+
+Sequencing: interfaces frozen → {sampling, models} in parallel → core-loop → {benchmark, cli-reporting} in parallel → orchestrator runs everything → review pass → final report.
+
+## Correctness gate (non-negotiable)
+
+1. **Unit gate** (`tests/test_sampling.py`): synthetic draft/target distributions; the emitted-token
+   marginal of draft→accept/reject→adjusted-resample must equal the target distribution
+   (chi-squared p > 0.01, KL ≈ 0, 50k+ trials, fixed seed). Pure math, no models.
+2. **Decoder gate** (`tests/test_decoder.py`): mock models with exact distributions; greedy
+   speculative == greedy target-only **exactly**; sampled speculative token frequencies match
+   target-only (chi-squared).
+3. **Model gate** (`scripts/run_gate.py` → `results/equivalence.json`, also
+   `tests/test_equivalence.py -m slow`): real local pair, ~10k tokens speculative vs ~10k
+   target-only (100 prompts × 100 tokens, T=1.0, seed 1234), chi-squared + KL on token
+   frequencies; plus greedy T=0 exact-sequence check (5 prompts × 200 tokens).
+
+If the gate fails: stop feature work, escalate to opus-class debug, fix sampling, re-run.
+
+## Benchmark scale (local)
+
+- Main: 30 prompts × 128 new tokens, baseline vs speculative (K=4), warmup 2 prompts, report mean ± std.
+- K-sweep: K ∈ {1,2,4,6,8,10,12} × 10 prompts × 96 tokens.
+- Gate: as above (~10k tokens per method).
+- Every figure/table value traces to a file under `results/`.
+
+## What ran where (live)
+
+| Run | Machine | Models | Status |
+|---|---|---|---|
+| Unit + decoder gates | Mac (CPU) | synthetic/mock | pending |
+| Model gate (equivalence) | Mac (MPS + Metal) | Qwen 0.5B fp16 + 1.5B q4_k_m | pending |
+| Main benchmark + K-sweep | Mac (MPS + Metal) | same | pending |
+| All-GGUF speed config | Mac (Metal) | 0.5B q8_0 + 1.5B q4_k_m | pending |
+| 8B headline | Colab T4 (script provided) | Llama-3.2-1B + Llama-3.1-8B-4bit | structured, not run here |
+
+## TodoList (live)
+
+- [x] Probe machine, git init, scaffold dirs
+- [x] PLAN.md
+- [ ] interfaces.py written + frozen
+- [ ] Env setup + weight downloads (background)
+- [ ] Wave A: Block 3 sampling (opus) ∥ Block 1 models (sonnet)
+- [ ] Wave B: Block 2 core loop (opus)
+- [ ] Wave C: Block 4 benchmark (sonnet) ∥ Block 5 CLI/reporting (sonnet)
+- [ ] Validation checkpoints (models loaded; K=4 demo run)
+- [ ] Correctness gate: unit + decoder + 10k-token model gate
+- [ ] Benchmarks: main, K-sweep, all-GGUF config; results/*.json + summary.json
+- [ ] Figures (5+) + rendered architecture diagram
+- [ ] README + markdown report + Colab script
+- [ ] Review pass (opus) → REVIEW.md → re-run gate
+- [ ] Pin exact deps, fresh-venv `pip install -e .` check, final commit + report
