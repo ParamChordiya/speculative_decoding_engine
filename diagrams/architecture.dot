@@ -1,0 +1,132 @@
+// Speculative decoding engine — system architecture.
+// Rendered by scripts/render_diagram.py into results/figures/architecture.{png,svg}.
+digraph SpeculativeDecodingEngine {
+    rankdir=LR;
+    bgcolor="#fcfcfb";
+    fontname="Helvetica,Arial,sans-serif";
+    fontsize=20;
+    fontcolor="#0b0b0b";
+    label="Speculative Decoding Engine — Architecture";
+    labelloc=t;
+    labeljust=c;
+    margin=0.3;
+    compound=true;
+    newrank=true;
+
+    node [fontname="Helvetica,Arial,sans-serif", fontsize=11, fontcolor="#0b0b0b",
+          shape=box, style="rounded,filled", color="#c3c2b7", penwidth=1];
+    edge [fontname="Helvetica,Arial,sans-serif", fontsize=9.5, fontcolor="#52514e",
+          color="#898781", penwidth=1.1, arrowsize=0.7];
+
+    // -------------------------------------------------------------------
+    // Block 5 — CLI & reporting (entry points + downstream artifacts)
+    // -------------------------------------------------------------------
+    subgraph cluster_block5 {
+        label="Block 5 — CLI & reporting";
+        style="rounded,filled";
+        color="#c3c2b7";
+        fillcolor="#eef2f9";
+        fontsize=13; fontcolor="#184f95";
+
+        CLI [label="spec-decode CLI\n(generate / benchmark / sweep)", fillcolor="#cde2fb", color="#2a78d6"];
+        Report [label="report.md\n(reporting/report.py)", fillcolor="#ffffff"];
+        Plots [label="figures/*.png\n(reporting/plots.py)", fillcolor="#ffffff"];
+        Diagram [label="architecture.png/.svg\n(this diagram)", fillcolor="#ffffff"];
+    }
+
+    // -------------------------------------------------------------------
+    // Block 4 — benchmark harness
+    // -------------------------------------------------------------------
+    subgraph cluster_block4 {
+        label="Block 4 — benchmark harness";
+        style="rounded,filled";
+        color="#c3c2b7";
+        fillcolor="#eafaf3";
+        fontsize=13; fontcolor="#0f7a54";
+
+        Runner [label="benchmark/runner.py\n(baseline + speculative + sweep)", fillcolor="#bdeeda", color="#1baf7a"];
+        Equivalence [label="equivalence gate\n(chi², KL, greedy exact-match)", fillcolor="#ffffff"];
+    }
+
+    // -------------------------------------------------------------------
+    // Block 2 — draft/verify decode loop
+    // -------------------------------------------------------------------
+    subgraph cluster_block2 {
+        label="Block 2 — core decode loop";
+        style="rounded,filled";
+        color="#c3c2b7";
+        fillcolor="#fdf1e6";
+        fontsize=13; fontcolor="#a0540f";
+
+        Decoder [label="SpeculativeDecoder.generate()\n(core/decoder.py)", fillcolor="#f8d9b8", color="#eb6834"];
+        Draft [label="draft_n_tokens()\n(core/drafting.py)", fillcolor="#ffffff"];
+        Verify [label="verify()\n(core/verification.py)", fillcolor="#ffffff"];
+        Baseline [label="AutoregressiveBaseline.generate()\n(core/decoder.py)", fillcolor="#ffffff"];
+    }
+
+    // -------------------------------------------------------------------
+    // Block 3 — rejection sampling
+    // -------------------------------------------------------------------
+    subgraph cluster_block3 {
+        label="Block 3 — rejection sampling";
+        style="rounded,filled";
+        color="#c3c2b7";
+        fillcolor="#f3f1fb";
+        fontsize=13; fontcolor="#3a2f87";
+
+        AcceptWalk [label="accept walk\n(i = 1..K: accept d_i or stop)", fillcolor="#ffffff"];
+        Resample [label="rejection_sample()\nnormalize(max(0, p−q))\n(core/sampling.py)", fillcolor="#dcd6f2", color="#4a3aa7"];
+        Bonus [label="bonus token\n(all K accepted → sample p_K)", fillcolor="#ffffff"];
+    }
+
+    // -------------------------------------------------------------------
+    // Block 1 — model abstraction
+    // -------------------------------------------------------------------
+    subgraph cluster_block1 {
+        label="Block 1 — model abstraction";
+        style="rounded,filled";
+        color="#c3c2b7";
+        fillcolor="#fdecec";
+        fontsize=13; fontcolor="#b23a39";
+
+        HFModel [label="HFModel\ndraft, fp16 (HF transformers)", fillcolor="#f9d3d2", color="#e34948"];
+        QuantModel [label="QuantizedModel\ntarget, GGUF 4-bit (llama.cpp)", fillcolor="#f9d3d2", color="#e34948"];
+        ModelPair [label="ModelPair\n(shared tokenizer, vocab_size)", fillcolor="#ffffff"];
+    }
+
+    Results [label="results/*.json\n(per-run + summary + equivalence)", shape=folder,
+             fillcolor="#fff6da", color="#eda100"];
+
+    // -------------------------------------------------------------------
+    // Control-flow edges
+    // -------------------------------------------------------------------
+    CLI -> Runner [label="benchmark / sweep"];
+    CLI -> Decoder [label="generate  (on_token stream)"];
+
+    Runner -> Decoder [label="speculative runs"];
+    Runner -> Baseline [label="baseline runs"];
+    Runner -> Equivalence [label="~10k tok spec vs baseline"];
+
+    Decoder -> Draft [label="1. draft K tokens"];
+    Draft -> Verify [label="2. single target verify pass"];
+    Verify -> AcceptWalk [label="3. accept walk (q_i, p_i, d_i)"];
+
+    AcceptWalk -> Bonus [label="all K accepted", color="#0ca30c", fontcolor="#0ca30c"];
+    AcceptWalk -> Resample [label="first rejection at a+1", color="#d03b3b", fontcolor="#d03b3b"];
+
+    Bonus -> Decoder [label="append & repeat", style=dashed, constraint=false];
+    Resample -> Decoder [label="append & discard suffix d_{a+1}..d_K,\ntruncate KV caches, repeat", style=dashed, constraint=false];
+
+    Draft -> HFModel [label="drafts on", lhead=cluster_block1];
+    Verify -> QuantModel [label="verifies on", lhead=cluster_block1];
+    Decoder -> ModelPair [style=dotted, label="uses"];
+    Baseline -> QuantModel [label="target-only decode"];
+
+    Runner -> Results [label="writes run JSONs"];
+    Equivalence -> Results [label="writes equivalence.json"];
+    Results -> Report [label="reads (report.py)"];
+    Results -> Plots [label="reads (plots.py)"];
+    CLI -> Diagram [label="scripts/render_diagram.py", style=dotted];
+
+    { rank=same; HFModel; QuantModel; }
+}

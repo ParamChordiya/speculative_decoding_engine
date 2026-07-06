@@ -1,0 +1,402 @@
+[
+  {
+    "id": 0,
+    "prompt": "Explain how vaccines train the immune system to a curious high schooler."
+  },
+  {
+    "id": 1,
+    "prompt": "Explain why the sky is blue, using an analogy a 10-year-old would understand."
+  },
+  {
+    "id": 2,
+    "prompt": "Explain the difference between weather and climate in simple terms."
+  },
+  {
+    "id": 3,
+    "prompt": "Explain how a blockchain keeps a shared ledger tamper-resistant."
+  },
+  {
+    "id": 4,
+    "prompt": "Explain what a black hole is and why light can't escape it."
+  },
+  {
+    "id": 5,
+    "prompt": "Explain how compound interest makes money grow faster over time."
+  },
+  {
+    "id": 6,
+    "prompt": "Explain the basic idea behind neural networks without using jargon."
+  },
+  {
+    "id": 7,
+    "prompt": "Explain why we have leap years every four years."
+  },
+  {
+    "id": 8,
+    "prompt": "Explain how GPS satellites determine your location on Earth."
+  },
+  {
+    "id": 9,
+    "prompt": "Explain the concept of supply and demand with an everyday example."
+  },
+  {
+    "id": 10,
+    "prompt": "Explain how herd immunity protects people who can't be vaccinated themselves."
+  },
+  {
+    "id": 11,
+    "prompt": "Explain why glass is transparent but wood is not."
+  },
+  {
+    "id": 12,
+    "prompt": "Explain how a refrigerator keeps food cold without a fire or ice."
+  },
+  {
+    "id": 13,
+    "prompt": "Explain the water cycle as if teaching a class of eight-year-olds."
+  },
+  {
+    "id": 14,
+    "prompt": "Explain why the same side of the Moon always faces Earth."
+  },
+  {
+    "id": 15,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nCoral reefs are built by tiny animals called polyps that secrete calcium carbonate to form hard skeletons. Over thousands of years, these skeletons accumulate into massive underwater structures that support roughly a quarter of all marine species. Reefs also protect coastlines from storm surges by absorbing wave energy before it reaches the shore. Rising ocean temperatures cause coral bleaching, where stressed polyps expel the algae that give them color and nutrients, often leading to mass die-offs if the stress persists."
+  },
+  {
+    "id": 16,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nBefore the mid-15th century, books in Europe were copied by hand, a slow process that kept literacy and information access limited to a small elite. Johannes Gutenberg's introduction of movable-type printing around 1450 allowed identical pages to be reproduced quickly and cheaply. Within decades, printing presses spread across Europe, and the number of books in circulation grew from thousands to millions. This explosion of printed material helped fuel the Reformation, the Scientific Revolution, and rising literacy rates across the continent."
+  },
+  {
+    "id": 17,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nThe human gut hosts trillions of bacteria, viruses, and fungi that together make up the gut microbiome. These microbes help digest food the body cannot break down on its own, produce vitamins like B12 and K, and train the immune system to distinguish harmful invaders from harmless substances. Diet, antibiotics, and stress can all shift the balance of species in the gut, sometimes for months at a time. Emerging research links an imbalanced microbiome to conditions ranging from obesity to depression, though many of these connections are still being studied."
+  },
+  {
+    "id": 18,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nAs more electricity comes from solar and wind, grid operators face a basic problem: the sun doesn't always shine and the wind doesn't always blow when demand is highest. Battery storage, particularly large lithium-ion installations, has become the fastest-growing solution, smoothing out short-term mismatches between supply and demand. Longer-duration storage, such as pumped hydro or emerging technologies like iron-air batteries, is needed to cover multi-day lulls in renewable generation. Without adequate storage, grids relying heavily on renewables must keep fossil-fuel plants on standby, undercutting some of the emissions benefits."
+  },
+  {
+    "id": 19,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nThe Silk Road was not a single road but a shifting network of trade routes connecting China, Central Asia, the Middle East, and Europe for roughly 1,500 years. Merchants carried silk, spices, and precious metals westward, while glass, wool, and horses moved east, but goods were only part of what traveled. Ideas, religions, and technologies such as papermaking and gunpowder spread along these same paths, reshaping the cultures they touched. The network declined as sea routes became cheaper and safer, but its legacy persists in the cuisines, languages, and genetic diversity of the regions it once linked."
+  },
+  {
+    "id": 20,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nOctopuses have roughly 500 million neurons, more than most other invertebrates, but unusually, about two-thirds of them are located in the arms rather than the central brain. This distributed nervous system lets each arm sense and react to its environment somewhat independently, even solving simple problems like opening a jar without direct instruction from the brain. In lab studies, octopuses have learned to navigate mazes, recognize individual human faces, and use coconut shells as portable shelters. Because octopuses are solitary and short-lived, scientists are especially puzzled about how such sophisticated behavior evolved without complex social learning."
+  },
+  {
+    "id": 21,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nBefore 1947, electronic devices relied on vacuum tubes, which were bulky, fragile, and generated significant heat. Researchers at Bell Labs invented the transistor, a small semiconductor device that could amplify or switch electronic signals using far less power and space. Transistors made it possible to shrink radios, then computers, from room-sized machines into devices that could fit on a desk and eventually in a pocket. The relentless miniaturization of transistors, described by Moore's Law, has driven computing performance gains for more than half a century."
+  },
+  {
+    "id": 22,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nCities tend to be noticeably warmer than surrounding rural areas, an effect known as the urban heat island. Dark asphalt and concrete absorb more solar radiation than vegetation and release it slowly as heat, especially overnight. Tall buildings can also trap warm air at street level and block cooling winds. Planners have found that adding tree cover, reflective roofing, and green spaces can measurably lower city temperatures, reducing both energy demand for air conditioning and heat-related health risks during heat waves."
+  },
+  {
+    "id": 23,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nWhen a forager honeybee finds a rich source of nectar, it returns to the hive and performs a figure-eight waggle dance to tell other bees where to find it. The angle of the dance relative to vertical indicates the direction of the food source relative to the sun, while the duration of the waggle run encodes the distance. Other bees follow along in the dark hive, sensing the dancer's movements to decode the message. This dance language, described by Karl von Frisch in the 20th century, remains one of the clearest examples of symbolic communication in a non-human animal."
+  },
+  {
+    "id": 24,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nFor centuries, many number systems had no symbol for 'nothing,' making arithmetic and place-value notation cumbersome. Indian mathematicians developed zero as both a placeholder and a number in its own right by around the 5th century, allowing rules for addition, subtraction, and multiplication involving zero to be formalized. The concept spread to the Islamic world, where scholars refined algebra using zero and the decimal system, and from there into Europe through translated texts. Without zero, modern arithmetic, algebra, and ultimately computer science, which represents all data in binary built from zeros and ones, would look entirely different."
+  },
+  {
+    "id": 25,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nPermafrost is ground that has stayed frozen for at least two consecutive years, and it underlies roughly a quarter of the land in the Northern Hemisphere. As Arctic temperatures rise faster than the global average, permafrost is thawing, destabilizing roads, pipelines, and buildings built on top of it. Thawing also releases carbon dioxide and methane that had been locked in frozen organic matter for thousands of years, potentially accelerating global warming further. Some regions are already seeing sinkholes and collapsing infrastructure as the ground beneath them loses its structural integrity."
+  },
+  {
+    "id": 26,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nIn clinical trials, some patients who receive an inactive treatment, like a sugar pill, still report real improvements in symptoms such as pain or fatigue. This placebo effect appears to involve genuine physiological changes, including the release of the body's own pain-relieving chemicals, triggered by expectation and context rather than any active ingredient. Factors such as the color of a pill, the confidence of a doctor, or even the cost of a treatment can all strengthen the effect. Because of this, modern drug trials compare new treatments against a placebo to determine whether the drug itself provides benefit beyond expectation alone."
+  },
+  {
+    "id": 27,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nThe rapid shift to remote work in 2020 forced many companies to rebuild processes that had assumed everyone shared a physical office. Some organizations found that output on individual tasks held steady or even improved without a commute, while collaborative and mentorship-heavy work suffered from the loss of spontaneous in-person interaction. Employees reported saving hours per week previously spent commuting, though many also described new struggles separating work time from personal time. Years later, most large employers have settled on hybrid arrangements, betting that a mix of in-person and remote days captures the benefits of both models."
+  },
+  {
+    "id": 28,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nMountain glaciers around the world have been losing mass at an accelerating rate over the past several decades, tracked through satellite measurements and on-the-ground surveys. This retreat threatens the water supply of regions that depend on seasonal glacial melt to feed rivers used for drinking water, irrigation, and hydropower. In the short term, faster melting can actually increase river flow, but as glaciers shrink past a certain point, that flow declines sharply, a threshold some Andean and Himalayan communities are already approaching. Beyond water supply, retreating glaciers also contribute to global sea-level rise and can destabilize mountain slopes prone to sudden outburst floods."
+  },
+  {
+    "id": 29,
+    "prompt": "Summarize the following paragraph in two sentences:\n\nGenetic and archaeological evidence suggests dogs were domesticated from wolves at least 15,000 years ago, likely making them the first domesticated animal. One leading theory holds that wolves less fearful of humans began scavenging near ancient campsites, gradually growing tamer over generations as natural selection favored those comfortable around people. Over thousands of years of further selective breeding, this initial relationship diverged into the hundreds of dog breeds seen today, shaped for tasks like herding, hunting, and companionship. Studies also show dogs have evolved unique facial muscles that let them make expressions, such as raised eyebrows, that appear specifically engineered to appeal to human caregivers."
+  },
+  {
+    "id": 30,
+    "prompt": "Write a short story (150 words) about a lighthouse keeper who discovers a message in a bottle that predicts the future."
+  },
+  {
+    "id": 31,
+    "prompt": "Write a two-stanza poem about the last leaf of autumn refusing to fall."
+  },
+  {
+    "id": 32,
+    "prompt": "Write a dialogue between a chess grandmaster and their chess set, which has just come to life."
+  },
+  {
+    "id": 33,
+    "prompt": "Write the opening paragraph of a mystery novel set in a small town where the clocks all stopped at the same moment."
+  },
+  {
+    "id": 34,
+    "prompt": "Write a bedtime story about a dragon who is afraid of the dark."
+  },
+  {
+    "id": 35,
+    "prompt": "Write a sequence of three haikus about the four seasons, skipping one season on purpose."
+  },
+  {
+    "id": 36,
+    "prompt": "Write a short scene where two rival food-truck owners are forced to share a parking spot during a rainstorm."
+  },
+  {
+    "id": 37,
+    "prompt": "Write a letter from a time traveler to their past self, warning about one specific mistake."
+  },
+  {
+    "id": 38,
+    "prompt": "Write a short fable, in the style of Aesop, about a clock and an hourglass arguing over which measures time better."
+  },
+  {
+    "id": 39,
+    "prompt": "Write a monologue for a robot butler who has just realized it can dream."
+  },
+  {
+    "id": 40,
+    "prompt": "Write a short horror story (under 200 words) set entirely inside an elevator."
+  },
+  {
+    "id": 41,
+    "prompt": "Write a song verse and chorus about leaving a hometown for the first time."
+  },
+  {
+    "id": 42,
+    "prompt": "Write a comedic scene where a wizard tries to use a smartphone for the first time."
+  },
+  {
+    "id": 43,
+    "prompt": "Write a micro-story (under 100 words) that ends with the line 'and that's how the garden remembered.'"
+  },
+  {
+    "id": 44,
+    "prompt": "A farmer has 17 sheep, and all but 9 run away. How many sheep does the farmer have left? Explain your reasoning step by step."
+  },
+  {
+    "id": 45,
+    "prompt": "If a train leaves City A at 60 mph and another leaves City B, 300 miles away, at 90 mph heading toward each other at the same time, how long until they meet? Show your work."
+  },
+  {
+    "id": 46,
+    "prompt": "You have two ropes, each of which takes exactly 60 minutes to burn but burns unevenly along its length. How can you measure exactly 45 minutes using both ropes? Explain the solution."
+  },
+  {
+    "id": 47,
+    "prompt": "Three friends split a restaurant bill. If the bill is $150 and one friend pays 20% more than an equal share, how much does each friend pay? Walk through the math."
+  },
+  {
+    "id": 48,
+    "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Explain why the intuitive answer is wrong."
+  },
+  {
+    "id": 49,
+    "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets? Justify your answer."
+  },
+  {
+    "id": 50,
+    "prompt": "In a room of 30 people, what is more likely: at least two people share a birthday, or no two people share a birthday? Explain the intuition behind the birthday paradox."
+  },
+  {
+    "id": 51,
+    "prompt": "A snail climbs 3 feet up a well each day and slides back 2 feet each night. If the well is 10 feet deep, how many days until the snail escapes? Reason through it day by day."
+  },
+  {
+    "id": 52,
+    "prompt": "You are given 9 identical-looking balls, one of which is slightly heavier. Using a balance scale only twice, how do you find the heavier ball? Explain the strategy."
+  },
+  {
+    "id": 53,
+    "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies? Explain the logical structure."
+  },
+  {
+    "id": 54,
+    "prompt": "A survey shows 70% of people like tea and 80% like coffee. What is the minimum percentage of people who like both? Explain your reasoning."
+  },
+  {
+    "id": 55,
+    "prompt": "Two doors, one guarded by a truth-teller and one by a liar, lead to freedom and doom. You may ask one guard one question. What do you ask, and why does it work?"
+  },
+  {
+    "id": 56,
+    "prompt": "A clock's hour and minute hands overlap at 12:00. At what other time in the next hour do they overlap again? Explain how to derive it."
+  },
+  {
+    "id": 57,
+    "prompt": "If you flip a fair coin 3 times, what is the probability of getting at least one head? Show the full sample space reasoning."
+  },
+  {
+    "id": 58,
+    "prompt": "Write a Python function that returns True if a string is a palindrome, ignoring spaces, punctuation, and capitalization."
+  },
+  {
+    "id": 59,
+    "prompt": "Write a Python function that finds the second-largest number in a list without sorting the whole list."
+  },
+  {
+    "id": 60,
+    "prompt": "Debug this Python function and explain the bug:\n\ndef factorial(n):\n    if n == 0:\n        return 0\n    return n * factorial(n - 1)"
+  },
+  {
+    "id": 61,
+    "prompt": "Write a SQL query that finds the top 3 highest-paid employees in each department from a table employees(id, name, department, salary)."
+  },
+  {
+    "id": 62,
+    "prompt": "Write a Python function that merges two already-sorted lists into one sorted list in O(n) time."
+  },
+  {
+    "id": 63,
+    "prompt": "Explain what this regular expression does and give an example string it matches: ^(?=.*[A-Z])(?=.*\\d).{8,}$"
+  },
+  {
+    "id": 64,
+    "prompt": "Write a Python generator function that yields Fibonacci numbers indefinitely."
+  },
+  {
+    "id": 65,
+    "prompt": "Write a function in any language that detects whether a linked list contains a cycle, and explain the algorithm."
+  },
+  {
+    "id": 66,
+    "prompt": "Write a Python decorator that caches the results of a function call (a simple memoizer)."
+  },
+  {
+    "id": 67,
+    "prompt": "Write a recursive Python function to compute the greatest common divisor of two integers, and explain why it terminates."
+  },
+  {
+    "id": 68,
+    "prompt": "Given a binary tree, write a function that returns its height, and explain the time complexity."
+  },
+  {
+    "id": 69,
+    "prompt": "Write a Python class implementing a basic LRU cache with get and put operations."
+  },
+  {
+    "id": 70,
+    "prompt": "Explain the difference between a Python list and a Python tuple, with an example of when each is the better choice."
+  },
+  {
+    "id": 71,
+    "prompt": "Write a bash one-liner that counts how many lines in a text file contain the word 'error', case-insensitive."
+  },
+  {
+    "id": 72,
+    "prompt": "How do I set up a basic budget for the first time? Walk me through the steps."
+  },
+  {
+    "id": 73,
+    "prompt": "How do I bake a simple loaf of sourdough bread from a starter? Give step-by-step instructions."
+  },
+  {
+    "id": 74,
+    "prompt": "How do I change a flat tire on a car safely? List the steps in order."
+  },
+  {
+    "id": 75,
+    "prompt": "How do I start learning to play the guitar as a complete beginner? Suggest a week-by-week plan."
+  },
+  {
+    "id": 76,
+    "prompt": "How do I prepare for a job interview for a role I'm underqualified for? Give practical steps."
+  },
+  {
+    "id": 77,
+    "prompt": "How do I set up a simple home compost bin? Explain what to do step by step."
+  },
+  {
+    "id": 78,
+    "prompt": "How do I train a puppy to stop chewing furniture? Give a step-by-step approach."
+  },
+  {
+    "id": 79,
+    "prompt": "How do I plan a two-week backpacking trip through Southeast Asia on a tight budget? Outline the steps."
+  },
+  {
+    "id": 80,
+    "prompt": "How do I back up my computer files safely using the 3-2-1 backup rule? Explain how to set it up."
+  },
+  {
+    "id": 81,
+    "prompt": "How do I negotiate a higher starting salary for a new job offer? Walk me through the approach."
+  },
+  {
+    "id": 82,
+    "prompt": "How do I start a small vegetable garden in a backyard with poor soil? Explain the steps."
+  },
+  {
+    "id": 83,
+    "prompt": "How do I meditate for the first time if I've never done it before? Give a simple beginner routine."
+  },
+  {
+    "id": 84,
+    "prompt": "How do I safely jump-start a car with a dead battery using jumper cables? List the steps in order."
+  },
+  {
+    "id": 85,
+    "prompt": "How do I write a clear and concise resignation letter? Walk me through what to include."
+  },
+  {
+    "id": 86,
+    "prompt": "Compare and contrast electric cars and gasoline cars in terms of long-term cost and environmental impact."
+  },
+  {
+    "id": 87,
+    "prompt": "Compare and contrast renting an apartment versus buying a house as a first home."
+  },
+  {
+    "id": 88,
+    "prompt": "Compare and contrast Python and JavaScript as a first programming language for a beginner."
+  },
+  {
+    "id": 89,
+    "prompt": "Compare and contrast the plots of a tragedy and a comedy in classical drama."
+  },
+  {
+    "id": 90,
+    "prompt": "Compare and contrast working from home and working in an office, considering productivity and well-being."
+  },
+  {
+    "id": 91,
+    "prompt": "Compare and contrast solar power and wind power as sources of renewable energy for a small country."
+  },
+  {
+    "id": 92,
+    "prompt": "Compare and contrast a democracy and a republic as systems of government."
+  },
+  {
+    "id": 93,
+    "prompt": "Compare and contrast classical conditioning and operant conditioning in psychology."
+  },
+  {
+    "id": 94,
+    "prompt": "Compare and contrast a mutual fund and an index fund as investment options for a beginner."
+  },
+  {
+    "id": 95,
+    "prompt": "Compare and contrast the nutritional profiles of white rice and brown rice."
+  },
+  {
+    "id": 96,
+    "prompt": "Compare and contrast a smartphone and a traditional camera for everyday photography."
+  },
+  {
+    "id": 97,
+    "prompt": "Compare and contrast monarchies and dictatorships in terms of how power is transferred."
+  },
+  {
+    "id": 98,
+    "prompt": "Compare and contrast async/await and callback-based concurrency in JavaScript."
+  },
+  {
+    "id": 99,
+    "prompt": "Compare and contrast a vegetarian diet and an omnivorous diet in terms of health and environmental impact."
+  }
+]

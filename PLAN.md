@@ -101,11 +101,11 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 - [x] Probe machine, git init, scaffold dirs
 - [x] PLAN.md
 - [x] interfaces.py written + frozen
-- [~] Env setup + weight downloads (background, running)
-- [~] Wave A: Block 3 sampling (opus) ∥ Block 1 models (sonnet) — launched
-- [ ] Wave B: Block 2 core loop (opus)
-- [ ] Wave C: Block 4 benchmark (sonnet) ∥ Block 5 CLI/reporting (sonnet)
-- [ ] Validation checkpoints (models loaded; K=4 demo run)
+- [x] Env setup + weight downloads (torch 2.12.1 MPS, transformers 5.13.0, llama_cpp 0.3.33; all weights cached)
+- [x] Wave A: Block 3 sampling (26 tests, unit gate p=0.19–0.96, KL≈2e-4) ∥ Block 1 models (15 tests incl. real-weight KV-consistency)
+- [~] Wave B: Block 2 core loop (opus) — running
+- [~] Wave C: Block 4 benchmark (sonnet) ∥ Block 5 CLI/reporting (sonnet) — launched in parallel with B against frozen interfaces
+- [x] Validation checkpoint Block 1 (both models load; finite (1,S,151936) logits; top-1 " Paris" both; MPS + Metal confirmed)
 - [ ] Correctness gate: unit + decoder + 10k-token model gate
 - [ ] Benchmarks: main, K-sweep, all-GGUF config; results/*.json + summary.json
 - [ ] Figures (5+) + rendered architecture diagram
