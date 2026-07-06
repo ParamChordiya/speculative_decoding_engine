@@ -38,13 +38,14 @@ per-position decay the method predicts (see `results/figures/acceptance_by_posit
 **Why some configs are *slower* — the two systems lessons this repo measures:**
 
 1. *The draft must out-speed the target.* A 1.5B q4 target on Metal decodes at 13.6 ms/token
-   — faster than an HF-transformers 0.5B draft step on MPS (~30 ms). No K can win from there.
+   — faster than an HF-transformers 0.5B draft step on MPS (18.0 ms, from
+   `results/time_splits_main.json`). No K can win from there.
 2. *Verification must actually be parallel.* llama.cpp's Metal path uses mat-vec kernels for
    batches of 2–7, re-reading all weights per position: a 5-token verify pass on the 7B
    target costs 165 ms vs 51 ms for 2 tokens (measured; kernel switch at batch ≥ 8 flattens
    it to ~141 ms — derived from the run JSONs in `results/verify_batch_scaling.json`). Speculative decoding's "one cheap verify pass" premise does not hold
-   there. Torch-MPS GEMM *is* batch-parallel (batch-5 = 1.29× batch-1), which is why the
-   mixed configs win. On CUDA (the standard deployment target), batched verification is
+   there. Torch-MPS GEMM *is* batch-parallel (batch-5 extend = 1.20× batch-1,
+   `results/mps_batch_scaling.json`), which is why the mixed configs win. On CUDA (the standard deployment target), batched verification is
    parallel-efficient — see the Colab runner below for the 8B headline setup.
 
 ## Quickstart

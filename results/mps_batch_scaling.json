@@ -1,0 +1,27 @@
+{
+  "description": "HF fp16 Qwen2.5-1.5B on torch-MPS: incremental extend() latency vs number of new tokens (KV cache warm, 60-token prefix, 30 iterations each). Shows batched verification is parallel-efficient on this backend, in contrast to llama.cpp Metal (verify_batch_scaling.json).",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct[fp16/mps]",
+  "rows": [
+    {
+      "batch": 1,
+      "extend_ms": 35.2
+    },
+    {
+      "batch": 2,
+      "extend_ms": 40.8
+    },
+    {
+      "batch": 5,
+      "extend_ms": 42.3
+    },
+    {
+      "batch": 8,
+      "extend_ms": 42.6
+    },
+    {
+      "batch": 13,
+      "extend_ms": 60.5
+    }
+  ],
+  "batch5_over_batch1": 1.2
+}

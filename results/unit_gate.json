@@ -1,0 +1,53 @@
+{
+  "description": "Statistical gates below the real-model gate: (1) the rejection-sampling marginal test, (2) the mock-model decoder distributional + greedy-exactness test. Same procedures as tests/test_sampling.py / tests/test_decoder.py, fixed seeds, run standalone to record the statistics.",
+  "sampling_gate": [
+    {
+      "pair": "dirichlet_1.0",
+      "trials": 50000,
+      "vocab": 30,
+      "chi2": 25.5,
+      "dof": 29,
+      "p_value": 0.652,
+      "kl_emp_vs_target": 0.000257
+    },
+    {
+      "pair": "skewed_0.3",
+      "trials": 50000,
+      "vocab": 30,
+      "chi2": 25.8,
+      "dof": 22,
+      "p_value": 0.2603,
+      "kl_emp_vs_target": 0.000314
+    },
+    {
+      "pair": "near_identical",
+      "trials": 50000,
+      "vocab": 30,
+      "chi2": 34.4,
+      "dof": 29,
+      "p_value": 0.2248,
+      "kl_emp_vs_target": 0.000348
+    },
+    {
+      "pair": "mismatched_concentration",
+      "trials": 50000,
+      "vocab": 30,
+      "chi2": 15.79,
+      "dof": 29,
+      "p_value": 0.9779,
+      "kl_emp_vs_target": 0.000158
+    }
+  ],
+  "decoder_gate": {
+    "n_seeds": 1000,
+    "max_tokens": 25,
+    "K": 4,
+    "vocab": 48,
+    "tokens_per_method": 20950,
+    "chi2": 67.04,
+    "dof": 47,
+    "p_value": 0.0289,
+    "sym_kl_smoothed": 0.006421,
+    "greedy_exact_match_K_1_2_4_8": true
+  }
+}

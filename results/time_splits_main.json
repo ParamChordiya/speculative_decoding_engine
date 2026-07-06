@@ -1,0 +1,75 @@
+{
+  "description": "Per-phase latency of the K=4, T=0.8, 128-token main speculative runs, derived from each run JSON's aggregate.time_split.",
+  "configs": {
+    "primary": {
+      "run_id": "primary_speculative_K4_T0.8_20260706T204733Z",
+      "gen_tokens": 2641,
+      "rounds": 856,
+      "drafted": 3424,
+      "ms_per_token": {
+        "draft": 23.36,
+        "verify": 14.33,
+        "sampling": 0.72,
+        "other": 2.09
+      },
+      "draft_ms_per_draft_step": 18.02,
+      "verify_ms_per_round": 44.2
+    },
+    "all_gguf": {
+      "run_id": "all_gguf_speculative_K4_T0.8_20260706T205633Z",
+      "gen_tokens": 2602,
+      "rounds": 857,
+      "drafted": 3428,
+      "ms_per_token": {
+        "draft": 11.11,
+        "verify": 12.96,
+        "sampling": 0.69,
+        "other": 1.88
+      },
+      "draft_ms_per_draft_step": 8.44,
+      "verify_ms_per_round": 39.4
+    },
+    "mixed_3b": {
+      "run_id": "mixed_3b_speculative_K4_T0.8_20260706T213856Z",
+      "gen_tokens": 2917,
+      "rounds": 1084,
+      "drafted": 4336,
+      "ms_per_token": {
+        "draft": 12.67,
+        "verify": 23.7,
+        "sampling": 0.88,
+        "other": 2.8
+      },
+      "draft_ms_per_draft_step": 8.52,
+      "verify_ms_per_round": 63.8
+    },
+    "mixed": {
+      "run_id": "mixed_speculative_K4_T0.8_20260706T213140Z",
+      "gen_tokens": 2485,
+      "rounds": 836,
+      "drafted": 3344,
+      "ms_per_token": {
+        "draft": 11.44,
+        "verify": 12.1,
+        "sampling": 0.75,
+        "other": 2.25
+      },
+      "draft_ms_per_draft_step": 8.5,
+      "verify_ms_per_round": 36.0
+    },
+    "stretch_7b": {
+      "run_id": "stretch_7b_speculative_K4_T0.8_20260706T211043Z",
+      "gen_tokens": 2721,
+      "rounds": 1055,
+      "drafted": 4220,
+      "ms_per_token": {
+        "draft": 13.19,
+        "verify": 63.82,
+        "sampling": 0.94,
+        "other": 5.52
+      },
+      "draft_ms_per_draft_step": 8.51,
+      "verify_ms_per_round": 164.6
+    }
+  }
+}
