@@ -29,7 +29,8 @@ from spec_decode.benchmark.runner import Benchmark, KSweep, make_run_id
 
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--config", choices=["primary", "all_gguf", "hf_only", "stretch_7b"],
+    p.add_argument("--config",
+                    choices=["primary", "all_gguf", "hf_only", "stretch_7b", "mixed", "mixed_3b"],
                     default="primary")
     p.add_argument("--n-prompts", type=int, default=30)
     p.add_argument("--max-tokens", type=int, default=128)

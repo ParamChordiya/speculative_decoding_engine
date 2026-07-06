@@ -1,49 +1,48 @@
 Loading model pair (config='stretch_7b')...
-Traceback (most recent call last):
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 795, in hf_raise_for_status
-    response.raise_for_status()
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
-    raise HTTPStatusError(message, request=request, response=self)
-httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+Running baseline (30 prompts, 2 warmup)...
+  [stretch_7b/baseline] 5/30 prompts
+  [stretch_7b/baseline] 10/30 prompts
+  [stretch_7b/baseline] 15/30 prompts
+  [stretch_7b/baseline] 20/30 prompts
+  [stretch_7b/baseline] 25/30 prompts
+  [stretch_7b/baseline] 30/30 prompts
+Running speculative K=4 (30 prompts, 2 warmup)...
+  [stretch_7b/K=4] 5/30 prompts
+  [stretch_7b/K=4] 10/30 prompts
+  [stretch_7b/K=4] 15/30 prompts
+  [stretch_7b/K=4] 20/30 prompts
+  [stretch_7b/K=4] 25/30 prompts
+  [stretch_7b/K=4] 30/30 prompts
+Running K-sweep over [1, 2, 4, 6, 8, 10, 12] (10 prompts, 96 max_tokens)...
+  [stretch_7b_sweep/baseline] 5/10 prompts
+  [stretch_7b_sweep/baseline] 10/10 prompts
+  [stretch_7b_sweep/K=1] 5/10 prompts
+  [stretch_7b_sweep/K=1] 10/10 prompts
+  [stretch_7b_sweep/K=2] 5/10 prompts
+  [stretch_7b_sweep/K=2] 10/10 prompts
+  [stretch_7b_sweep/K=4] 5/10 prompts
+  [stretch_7b_sweep/K=4] 10/10 prompts
+  [stretch_7b_sweep/K=6] 5/10 prompts
+  [stretch_7b_sweep/K=6] 10/10 prompts
+  [stretch_7b_sweep/K=8] 5/10 prompts
+  [stretch_7b_sweep/K=8] 10/10 prompts
+  [stretch_7b_sweep/K=10] 5/10 prompts
+  [stretch_7b_sweep/K=10] 10/10 prompts
+  [stretch_7b_sweep/K=12] 5/10 prompts
+  [stretch_7b_sweep/K=12] 10/10 prompts
+Rebuilding results/summary.json...
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/scripts/run_benchmarks.py", line 122, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/scripts/run_benchmarks.py", line 65, in main
-    pair = registry.load_pair(args.config)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/spec_decode/models/registry.py", line 61, in load_pair
-    target = QuantizedModel.from_gguf(*TARGET_GGUF_7B)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/spec_decode/models/quantized_model.py", line 69, in from_gguf
-    model_path = hf_hub_download(repo_id, filename)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1018, in hf_hub_download
-    return _hf_hub_download_to_cache_dir(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1093, in _hf_hub_download_to_cache_dir
-    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
-                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1712, in _get_metadata_or_catch_error
-    metadata = get_hf_file_metadata(
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1620, in get_hf_file_metadata
-    response = _httpx_follow_relative_redirects_with_backoff(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 726, in _httpx_follow_relative_redirects_with_backoff
-    hf_raise_for_status(response)
-  File "/Users/param/Documents/claude_projects/speculative_decoding_engine/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 815, in hf_raise_for_status
-    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
-huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6a4c17f0-7067896f7523f9ba71096db0;58425d05-e92c-4285-9cb6-d84c8c4a2aa8)
-
-Entry Not Found for url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf.
+======================================================================
+mode        K   T     max_toktok/s     std     accept  
+----------------------------------------------------------------------
+baseline    -   0.8   128   23.15     2.16    -       
+speculative 4   0.8   128   11.95     1.35    0.402   
+baseline    -   0.8   96    25.08     0.23    -       
+speculative 1   0.8   96    25.29     0.53    0.708   
+speculative 2   0.8   96    21.01     1.62    0.559   
+speculative 4   0.8   96    12.77     1.39    0.418   
+speculative 6   0.8   96    10.42     1.54    0.315   
+speculative 8   0.8   96    13.87     1.28    0.264   
+speculative 10  0.8   96    12.62     0.70    0.206   
+speculative 12  0.8   96    13.04     3.43    0.186   
+======================================================================

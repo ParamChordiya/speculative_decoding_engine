@@ -19,7 +19,12 @@ TARGET_HF_FALLBACK = "Qwen/Qwen2.5-1.5B-Instruct"
 # token than the 1.5B one, giving the draft/target latency asymmetry that
 # speculative decoding needs (with the 1.5B target, even a GGUF draft barely
 # pays for itself; see PLAN.md "What ran where").
-TARGET_GGUF_7B = ("Qwen/Qwen2.5-7B-Instruct-GGUF", "qwen2.5-7b-instruct-q4_k_m.gguf")
+# NB: this file is sharded on the Hub (>4GB); llama.cpp loads the whole model
+# from the first shard as long as every shard sits in the same directory
+# (hf_hub_download puts them in the same snapshot dir).
+TARGET_GGUF_7B = ("Qwen/Qwen2.5-7B-Instruct-GGUF", "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf")
+TARGET_GGUF_7B_EXTRA_SHARDS = ("qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",)
+TARGET_HF_3B = "Qwen/Qwen2.5-3B-Instruct"
 
 # --- Colab (CUDA) headline pair ids -----------------------------------------
 COLAB_DRAFT_HF = "meta-llama/Llama-3.2-1B-Instruct"
@@ -30,7 +35,7 @@ COLAB_TARGET_BNB = "meta-llama/Llama-3.1-8B-Instruct"
 COLAB_DRAFT_HF_ALT = "Qwen/Qwen2.5-1.5B-Instruct"
 COLAB_TARGET_HF_ALT_BNB = "Qwen/Qwen2.5-7B-Instruct"
 
-_CONFIGS = ("primary", "all_gguf", "hf_only", "stretch_7b")
+_CONFIGS = ("primary", "all_gguf", "hf_only", "stretch_7b", "mixed", "mixed_3b")
 
 
 def load_pair(config: str = "primary") -> interfaces.ModelPair:
@@ -41,8 +46,15 @@ def load_pair(config: str = "primary") -> interfaces.ModelPair:
                   tokenizer is still the HF tokenizer from DRAFT_HF.
     - "hf_only":  HF fp16 draft + HF fp16 target (fallback if llama-cpp-python
                   is unavailable).
-    - "stretch_7b": GGUF q8_0 draft + GGUF q4_k_m 7B target (the local speedup
-                  headline: real draft/target latency asymmetry).
+    - "stretch_7b": GGUF q8_0 draft + GGUF q4_k_m 7B target. NOTE: measured on
+                  M-series Metal, llama.cpp verify cost scales ~linearly for
+                  batch 2..7 (mat-vec kernels re-read all weights per position),
+                  so this config cannot show speedup locally; kept as the
+                  measurement that documents that finding.
+    - "mixed":    GGUF q8_0 draft (llama.cpp, ~9ms/step) + HF fp16 1.5B target
+                  on MPS, whose batched verify is parallel-efficient
+                  (batch-5 extend = 1.29x batch-1). The local speedup config.
+    - "mixed_3b": same draft + HF fp16 3B target (bigger latency asymmetry).
     """
     if config not in _CONFIGS:
         raise ValueError(f"Unknown config {config!r}; expected one of {_CONFIGS}")
@@ -57,8 +69,17 @@ def load_pair(config: str = "primary") -> interfaces.ModelPair:
         draft = QuantizedModel.from_gguf(*DRAFT_GGUF)
         target = QuantizedModel.from_gguf(*TARGET_GGUF)
     elif config == "stretch_7b":
+        from huggingface_hub import hf_hub_download
+        for shard in TARGET_GGUF_7B_EXTRA_SHARDS:
+            hf_hub_download(TARGET_GGUF_7B[0], shard)
         draft = QuantizedModel.from_gguf(*DRAFT_GGUF)
         target = QuantizedModel.from_gguf(*TARGET_GGUF_7B)
+    elif config == "mixed":
+        draft = QuantizedModel.from_gguf(*DRAFT_GGUF)
+        target = HFModel.from_pretrained(TARGET_HF_FALLBACK)
+    elif config == "mixed_3b":
+        draft = QuantizedModel.from_gguf(*DRAFT_GGUF)
+        target = HFModel.from_pretrained(TARGET_HF_3B)
     else:  # hf_only
         draft = HFModel.from_pretrained(DRAFT_HF)
         target = HFModel.from_pretrained(TARGET_HF_FALLBACK)
