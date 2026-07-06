@@ -12,6 +12,13 @@ Exit 0 on success, nonzero with a clear message on failure.
 from __future__ import annotations
 
 import sys
+from pathlib import Path
+
+# Run correctly as a plain script even when the editable-install .pth is
+# unavailable (see PLAN.md decision 9: macOS UF_HIDDEN on .pth files).
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 import torch
 

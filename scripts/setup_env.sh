@@ -27,6 +27,9 @@ fi
 
 log "editable install of spec-decode"
 "$V/pip" install -q -e . || log "WARN: editable install failed (retry after code lands)"
+# macOS: pip-written .pth files can carry UF_HIDDEN, and Python 3.12 site.py
+# skips hidden .pth files -- which silently breaks the editable install.
+chflags nohidden .venv/lib/python3.12/site-packages/*.pth 2>/dev/null || true
 
 log "downloading model weights (cache-hit fast if present)"
 "$V/python" - <<'EOF'

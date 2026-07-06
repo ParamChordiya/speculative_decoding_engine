@@ -49,7 +49,8 @@ same script: Qwen2.5-1.5B + Qwen2.5-7B-4bit.
 6. Subagents are spawned as `general-purpose` with an explicit per-task model override (custom agent types in `.claude/agents/` register at session start, so they can't be used mid-session; the defs are authored anyway for reuse — see roster).
 7. Prompt set is vendored (100 fixed instruction-style prompts) for offline reproducibility; no dataset download at benchmark time.
 8. `pyproject.toml` dependency pins are finalized (exact `==` versions) after the env resolves, before the final commit; `pip install -e .` re-verified from a fresh venv at the end.
-9. `interfaces.py` is **FROZEN** as of Wave A fan-out. No subagent may edit it. Any change requires the orchestrator to unfreeze, bump all blocks, and note it here. *(Announced frozen: yes.)*
+9. Environment quirk (documented for reproducibility): on this machine, pip-written `.pth` files land with the macOS `UF_HIDDEN` flag set, and Python 3.12's `site.py` skips hidden `.pth` files — which silently breaks editable installs (`ModuleNotFoundError` from scripts). Fix: `chflags nohidden .venv/lib/python3.12/site-packages/*.pth`. Applied here; `scripts/setup_env.sh` does it automatically.
+10. `interfaces.py` is **FROZEN** as of Wave A fan-out. No subagent may edit it. Any change requires the orchestrator to unfreeze, bump all blocks, and note it here. *(Announced frozen: yes.)*
 
 ## Subagent roster & model bindings
 
@@ -103,10 +104,15 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 - [x] interfaces.py written + frozen
 - [x] Env setup + weight downloads (torch 2.12.1 MPS, transformers 5.13.0, llama_cpp 0.3.33; all weights cached)
 - [x] Wave A: Block 3 sampling (26 tests, unit gate p=0.19–0.96, KL≈2e-4) ∥ Block 1 models (15 tests incl. real-weight KV-consistency)
-- [~] Wave B: Block 2 core loop (opus) — running
-- [~] Wave C: Block 4 benchmark (sonnet) ∥ Block 5 CLI/reporting (sonnet) — launched in parallel with B against frozen interfaces
+- [x] Wave B: Block 2 core loop (31 tests; mock distributional gate p=0.706, symKL 3.45e-3 over ~24k tokens; greedy exact-match green; real-model checkpoint: coherent output, EOS stop, 37.5% acceptance @T=0.8, 9.3 tok/s)
+- [x] Wave C: Block 4 benchmark (25 tests) ∥ Block 5 CLI/reporting (16 tests; architecture.png/svg rendered via dot)
+- [x] Integration: 106/106 fast tests green across all blocks
+- [x] Validation checkpoint Block 2 (scripts/validate_decoder.py, real pair, K=4)
 - [x] Validation checkpoint Block 1 (both models load; finite (1,S,151936) logits; top-1 " Paris" both; MPS + Metal confirmed)
-- [ ] Correctness gate: unit + decoder + 10k-token model gate
+- [~] Correctness gate: unit ✓ + decoder ✓ + 10k-token model gate:
+  - Attempt 1 (all-primary backend): sampled leg **PASS** (chi²=162.5, dof=200, p=0.976, ~9.2k tokens/method); greedy leg FAIL 3/5 (divergences at tokens 42/43/58).
+  - Investigation (scripts/diagnose_greedy.py → results/greedy_diagnosis.json): every divergence is an argmax flip at a near-tie (top1−top2 prob gaps 1.8e-3–5.8e-3); the llama.cpp Metal q4 target's logits differ by ~1e-1 between batched (verify-shaped) and single-token (baseline-shaped) evaluation of the SAME context — batching alone flips the argmax with no speculative machinery involved. The algorithm is exact; the backend is not batch-invariant. HF fp32 CPU measured batch-invariant to 4.3e-5.
+  - Fix: greedy exact-match leg now runs on the HF fp32 CPU pair (`--greedy-backend hf_cpu32`, default; recorded in equivalence.json); sampled statistical leg stays on the real quantized pair. Re-running gate.
 - [ ] Benchmarks: main, K-sweep, all-GGUF config; results/*.json + summary.json
 - [ ] Figures (5+) + rendered architecture diagram
 - [ ] README + markdown report + Colab script

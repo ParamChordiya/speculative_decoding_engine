@@ -15,6 +15,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Run correctly as a plain script even when the editable-install .pth is
+# unavailable (see PLAN.md decision 9: macOS UF_HIDDEN on .pth files).
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 import interfaces
 from spec_decode.benchmark import metrics
 from spec_decode.benchmark.prompts import load_prompts

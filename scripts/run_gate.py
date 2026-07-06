@@ -27,6 +27,12 @@ from collections import Counter
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+# Run correctly as a plain script even when the editable-install .pth is
+# unavailable (see PLAN.md decision 9: macOS UF_HIDDEN on .pth files).
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 from spec_decode.benchmark import metrics
 from spec_decode.benchmark.prompts import load_prompts
 
@@ -43,6 +49,16 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--seed-base", type=int, default=1234)
     p.add_argument("--greedy-prompts", type=int, default=5)
     p.add_argument("--greedy-max-tokens", type=int, default=200)
+    p.add_argument(
+        "--greedy-backend", choices=["hf_cpu32", "same"], default="hf_cpu32",
+        help="Backend for the greedy exact-match leg. 'hf_cpu32' (default) runs "
+             "both models as HF float32 on CPU, whose logits are batch-invariant "
+             "(max single-vs-batched delta ~4e-5), so argmax is stable between "
+             "the batched verify pass and the one-token baseline pass. The "
+             "quantized Metal backend is NOT batch-invariant (deltas ~1e-1 flip "
+             "argmax at near-ties -- measured in results/greedy_diagnosis.json), "
+             "which breaks bit-exactness for reasons unrelated to the algorithm. "
+             "'same' reuses the sampled-leg pair.")
     p.add_argument("--min-expected", type=float, default=5.0,
                     help="chi-squared binning: minimum per-bin expected count")
     p.add_argument("--out", type=str, default="results/equivalence.json")
@@ -130,16 +146,41 @@ def main(argv=None) -> int:
           f"kl_sym={kl_sym:.4e} (bins used: {len(chi['labels'])})")
 
     # --- Leg 2: greedy (T=0), exact sequence match --------------------------
+    if args.greedy_backend == "hf_cpu32":
+        print("Greedy leg backend: HF float32 on CPU (batch-invariant logits)")
+        import gc
+
+        import torch
+
+        from spec_decode.models.hf_model import HFModel
+        from spec_decode.models.pair import build_pair
+
+        # The fp32 CPU pair adds ~8 GB; release the sampled-leg pair first.
+        del spec, baseline, pair
+        gc.collect()
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+
+        g_draft = HFModel.from_pretrained(registry.DRAFT_HF, device="cpu",
+                                          dtype=torch.float32)
+        g_target = HFModel.from_pretrained(registry.TARGET_HF_FALLBACK,
+                                           device="cpu", dtype=torch.float32)
+        g_pair = build_pair(g_draft, g_target, g_draft.tokenizer)
+        g_spec = SpeculativeDecoder(g_pair, K=args.k)
+        g_baseline = AutoregressiveBaseline(g_pair.target, g_pair.tokenizer)
+    else:
+        g_pair, g_spec, g_baseline = pair, spec, baseline
+
     greedy_prompts = load_prompts(n=args.greedy_prompts)
     print(f"Greedy leg: {len(greedy_prompts)} prompts x {args.greedy_max_tokens} tokens, T=0")
     per_prompt = []
     all_match = True
     for i, prompt in enumerate(greedy_prompts):
         seed = args.seed_base + i
-        r_spec = spec.generate(prompt=prompt, max_tokens=args.greedy_max_tokens, K=args.k,
-                                temperature=0.0, seed=seed)
-        r_base = baseline.generate(prompt=prompt, max_tokens=args.greedy_max_tokens,
-                                    temperature=0.0, seed=seed)
+        r_spec = g_spec.generate(prompt=prompt, max_tokens=args.greedy_max_tokens, K=args.k,
+                                  temperature=0.0, seed=seed)
+        r_base = g_baseline.generate(prompt=prompt, max_tokens=args.greedy_max_tokens,
+                                      temperature=0.0, seed=seed)
         match, divergence_idx = _compare_sequences(r_spec.token_ids, r_base.token_ids)
         entry = {
             "prompt_idx": i,
@@ -151,7 +192,7 @@ def main(argv=None) -> int:
         if not match:
             all_match = False
             entry["diagnostic_top2_target_probs"] = _diagnose_divergence(
-                pair, r_base.prompt_token_ids, r_base.token_ids, divergence_idx
+                g_pair, r_base.prompt_token_ids, r_base.token_ids, divergence_idx
             )
         per_prompt.append(entry)
         print(f"  greedy leg: prompt {i + 1}/{len(greedy_prompts)} match={match}"
@@ -168,7 +209,22 @@ def main(argv=None) -> int:
         "kl_sym": kl_sym,
         "n_tokens": {"speculative": n_tokens_spec, "baseline": n_tokens_base},
         "token_counts_top": token_counts_top,
-        "greedy": {"all_match": all_match, "per_prompt": per_prompt},
+        "greedy": {
+            "all_match": all_match,
+            "backend": args.greedy_backend,
+            "backend_note": (
+                "hf_cpu32: greedy leg runs draft+target as HF float32 on CPU, "
+                "where logits are batch-invariant so exact argmax equality is "
+                "well-defined. The quantized Metal target's logits differ by "
+                "~1e-1 between batched (verify) and single-token (baseline) "
+                "evaluation, flipping argmax at near-ties (top1-top2 prob gaps "
+                "of 2e-3..6e-3) independent of the speculative algorithm; see "
+                "results/greedy_diagnosis.json."
+                if args.greedy_backend == "hf_cpu32" else
+                "same: greedy leg reuses the sampled-leg pair/backend."
+            ),
+            "per_prompt": per_prompt,
+        },
         "config": {
             "config": args.config,
             "n_prompts": args.n_prompts,
