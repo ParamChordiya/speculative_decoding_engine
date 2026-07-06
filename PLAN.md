@@ -89,13 +89,15 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 
 ## What ran where (live)
 
-| Run | Machine | Models | Status |
+| Run | Machine | Models | Status / result |
 |---|---|---|---|
-| Unit + decoder gates | Mac (CPU) | synthetic/mock | pending |
-| Model gate (equivalence) | Mac (MPS + Metal) | Qwen 0.5B fp16 + 1.5B q4_k_m | pending |
-| Main benchmark + K-sweep | Mac (MPS + Metal) | same | pending |
-| All-GGUF speed config | Mac (Metal) | 0.5B q8_0 + 1.5B q4_k_m | pending |
-| 8B headline | Colab T4 (script provided) | Llama-3.2-1B + Llama-3.1-8B-4bit | structured, not run here |
+| Unit + decoder gates | Mac (CPU) | synthetic/mock | PASS (sampling: p 0.19–0.96; decoder: p=0.706, greedy exact) |
+| Model gate, sampled leg | Mac (MPS + Metal) | Qwen 0.5B fp16 + 1.5B q4_k_m | PASS: chi²=162.5, dof=200, **p=0.9756**, ~9.2k tokens/method, T=1.0, seeds 1234+i |
+| Model gate, greedy leg | Mac (CPU fp32) | Qwen 0.5B + 1.5B, HF fp32 | PASS: 5/5 exact over ≤200 tokens (batch-invariant backend; see greedy_diagnosis.json) |
+| Main benchmark + K-sweep (primary) | Mac (MPS + Metal) | 0.5B HF fp16 + 1.5B q4_k_m | baseline **73.5±6.3 tok/s**, spec K=4 **24.4 tok/s (0.33x)** — HF/MPS draft step (~30ms) slower than target step (13.6ms); acceptance 0.53 @K=4, monotone 0.76→0.27 over K=1..10 |
+| All-GGUF config + sweep | Mac (Metal) | 0.5B q8_0 + 1.5B q4_k_m | baseline **74.0 tok/s**, spec best **64.9 tok/s @K=1 (0.88x)** — 1.5B target too fast for any draft to pay off; per-round overhead dominates |
+| Stretch config + sweep | Mac (Metal) | 0.5B q8_0 + **7B q4_k_m** | running — the properly-asymmetric pair (target ~30ms/token) |
+| 8B headline | Colab T4 (scripts/colab_benchmark.py) | Llama-3.2-1B + Llama-3.1-8B-4bit (or ungated Qwen 1.5B+7B) | structured, not run here (no CUDA locally) |
 
 ## TodoList (live)
 
@@ -112,7 +114,8 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 - [~] Correctness gate: unit ✓ + decoder ✓ + 10k-token model gate:
   - Attempt 1 (all-primary backend): sampled leg **PASS** (chi²=162.5, dof=200, p=0.976, ~9.2k tokens/method); greedy leg FAIL 3/5 (divergences at tokens 42/43/58).
   - Investigation (scripts/diagnose_greedy.py → results/greedy_diagnosis.json): every divergence is an argmax flip at a near-tie (top1−top2 prob gaps 1.8e-3–5.8e-3); the llama.cpp Metal q4 target's logits differ by ~1e-1 between batched (verify-shaped) and single-token (baseline-shaped) evaluation of the SAME context — batching alone flips the argmax with no speculative machinery involved. The algorithm is exact; the backend is not batch-invariant. HF fp32 CPU measured batch-invariant to 4.3e-5.
-  - Fix: greedy exact-match leg now runs on the HF fp32 CPU pair (`--greedy-backend hf_cpu32`, default; recorded in equivalence.json); sampled statistical leg stays on the real quantized pair. Re-running gate.
+  - Fix: greedy exact-match leg now runs on the HF fp32 CPU pair (`--greedy-backend hf_cpu32`, default; recorded in equivalence.json); sampled statistical leg stays on the real quantized pair.
+  - **Attempt 2: GATE PASS** — sampled p=0.9756 (chi²=162.5, dof=200, ~9.2k tokens/method, quantized pair); greedy 5/5 exact over 200 tokens (CPU fp32 pair). results/equivalence.json.
 - [ ] Benchmarks: main, K-sweep, all-GGUF config; results/*.json + summary.json
 - [ ] Figures (5+) + rendered architecture diagram
 - [ ] README + markdown report + Colab script

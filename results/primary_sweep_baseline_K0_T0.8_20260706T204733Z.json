@@ -1,0 +1,141 @@
+{
+  "run_id": "primary_sweep_baseline_K0_T0.8_20260706T204733Z",
+  "timestamp": "2026-07-06T20:50:22.489986+00:00",
+  "machine": {
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "device": "mps"
+  },
+  "mode": "baseline",
+  "config": {
+    "draft": null,
+    "target": "Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf[gguf/ngl=-1]",
+    "backend": "HFModel->QuantizedModel",
+    "K": null,
+    "temperature": 0.8,
+    "max_tokens": 96,
+    "seed": 0,
+    "n_prompts": 8,
+    "config_name": "primary_sweep"
+  },
+  "per_prompt": [
+    {
+      "prompt_idx": 2,
+      "gen_tokens": 96,
+      "wall_s": 1.2211071670171805,
+      "ttft_s": 0.06861054201726802,
+      "tokens_per_s": 78.61717840416976,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 3,
+      "gen_tokens": 96,
+      "wall_s": 1.2223031669855118,
+      "ttft_s": 0.06852904197876342,
+      "tokens_per_s": 78.54025301820879,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 4,
+      "gen_tokens": 96,
+      "wall_s": 1.222513374988921,
+      "ttft_s": 0.0683537499862723,
+      "tokens_per_s": 78.52674822544988,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 5,
+      "gen_tokens": 96,
+      "wall_s": 1.2632428749930114,
+      "ttft_s": 0.06855833300505765,
+      "tokens_per_s": 75.99488736521162,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 6,
+      "gen_tokens": 96,
+      "wall_s": 1.21954554200056,
+      "ttft_s": 0.06847362502594478,
+      "tokens_per_s": 78.71784750450583,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 7,
+      "gen_tokens": 96,
+      "wall_s": 1.2247272910026368,
+      "ttft_s": 0.06856566600617953,
+      "tokens_per_s": 78.38479693010558,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 8,
+      "gen_tokens": 96,
+      "wall_s": 1.2222093750024214,
+      "ttft_s": 0.06818766699871048,
+      "tokens_per_s": 78.54628017381212,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    },
+    {
+      "prompt_idx": 9,
+      "gen_tokens": 96,
+      "wall_s": 1.2224310000019614,
+      "ttft_s": 0.06847370901959948,
+      "tokens_per_s": 78.53203984506771,
+      "drafted": 0,
+      "accepted": 0,
+      "iterations": [],
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0
+    }
+  ],
+  "aggregate": {
+    "tokens_per_s_mean": 78.23250393331641,
+    "tokens_per_s_std": 0.8502294093054237,
+    "ttft_mean_s": 0.06846904175472446,
+    "acceptance_rate": null,
+    "accept_by_position": null,
+    "time_split": {
+      "draft_s": 0,
+      "verify_s": 0,
+      "sampling_s": 0,
+      "other_s": 9.818079791992204
+    },
+    "peak_rss_bytes": 3140861952,
+    "peak_vram_bytes": null
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "pass": false,
+  "pass": true,
   "chi2": 162.53626009219573,
   "dof": 200,
   "p_value": 0.9756367734579673,
@@ -1011,65 +1011,37 @@
     ]
   ],
   "greedy": {
-    "all_match": false,
+    "all_match": true,
+    "backend": "hf_cpu32",
+    "backend_note": "hf_cpu32: greedy leg runs draft+target as HF float32 on CPU, where logits are batch-invariant so exact argmax equality is well-defined. The quantized Metal target's logits differ by ~1e-1 between batched (verify) and single-token (baseline) evaluation, flipping argmax at near-ties (top1-top2 prob gaps of 2e-3..6e-3) independent of the speculative algorithm; see results/greedy_diagnosis.json.",
     "per_prompt": [
       {
         "prompt_idx": 0,
-        "match": false,
-        "divergence_idx": 58,
+        "match": true,
+        "divergence_idx": null,
         "spec_tokens": 200,
-        "baseline_tokens": 165,
-        "diagnostic_top2_target_probs": [
-          {
-            "token_id": 30754,
-            "prob": 0.21497942507266998
-          },
-          {
-            "token_id": 374,
-            "prob": 0.2147441804409027
-          }
-        ]
+        "baseline_tokens": 200
       },
       {
         "prompt_idx": 1,
-        "match": false,
-        "divergence_idx": 42,
-        "spec_tokens": 155,
-        "baseline_tokens": 127,
-        "diagnostic_top2_target_probs": [
-          {
-            "token_id": 34192,
-            "prob": 0.1837344765663147
-          },
-          {
-            "token_id": 12983,
-            "prob": 0.18242117762565613
-          }
-        ]
+        "match": true,
+        "divergence_idx": null,
+        "spec_tokens": 122,
+        "baseline_tokens": 122
       },
       {
         "prompt_idx": 2,
         "match": true,
         "divergence_idx": null,
-        "spec_tokens": 111,
-        "baseline_tokens": 111
+        "spec_tokens": 147,
+        "baseline_tokens": 147
       },
       {
         "prompt_idx": 3,
-        "match": false,
-        "divergence_idx": 43,
+        "match": true,
+        "divergence_idx": null,
         "spec_tokens": 200,
-        "baseline_tokens": 200,
-        "diagnostic_top2_target_probs": [
-          {
-            "token_id": 624,
-            "prob": 0.3017759919166565
-          },
-          {
-            "token_id": 382,
-            "prob": 0.2993476092815399
-          }
-        ]
+        "baseline_tokens": 200
       },
       {
         "prompt_idx": 4,
@@ -1090,5 +1062,5 @@
     "greedy_prompts": 5,
     "greedy_max_tokens": 200
   },
-  "runtime_s": 546.7624923329859
+  "runtime_s": 670.2870620419853
 }

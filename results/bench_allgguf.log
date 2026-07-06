@@ -1,0 +1,48 @@
+Loading model pair (config='all_gguf')...
+Running baseline (30 prompts, 2 warmup)...
+  [all_gguf/baseline] 5/30 prompts
+  [all_gguf/baseline] 10/30 prompts
+  [all_gguf/baseline] 15/30 prompts
+  [all_gguf/baseline] 20/30 prompts
+  [all_gguf/baseline] 25/30 prompts
+  [all_gguf/baseline] 30/30 prompts
+Running speculative K=4 (30 prompts, 2 warmup)...
+  [all_gguf/K=4] 5/30 prompts
+  [all_gguf/K=4] 10/30 prompts
+  [all_gguf/K=4] 15/30 prompts
+  [all_gguf/K=4] 20/30 prompts
+  [all_gguf/K=4] 25/30 prompts
+  [all_gguf/K=4] 30/30 prompts
+Running K-sweep over [1, 2, 4, 6, 8, 10, 12] (10 prompts, 96 max_tokens)...
+  [all_gguf_sweep/baseline] 5/10 prompts
+  [all_gguf_sweep/baseline] 10/10 prompts
+  [all_gguf_sweep/K=1] 5/10 prompts
+  [all_gguf_sweep/K=1] 10/10 prompts
+  [all_gguf_sweep/K=2] 5/10 prompts
+  [all_gguf_sweep/K=2] 10/10 prompts
+  [all_gguf_sweep/K=4] 5/10 prompts
+  [all_gguf_sweep/K=4] 10/10 prompts
+  [all_gguf_sweep/K=6] 5/10 prompts
+  [all_gguf_sweep/K=6] 10/10 prompts
+  [all_gguf_sweep/K=8] 5/10 prompts
+  [all_gguf_sweep/K=8] 10/10 prompts
+  [all_gguf_sweep/K=10] 5/10 prompts
+  [all_gguf_sweep/K=10] 10/10 prompts
+  [all_gguf_sweep/K=12] 5/10 prompts
+  [all_gguf_sweep/K=12] 10/10 prompts
+Rebuilding results/summary.json...
+
+======================================================================
+mode        K   T     max_toktok/s     std     accept  
+----------------------------------------------------------------------
+baseline    -   0.8   128   73.99     6.34    -       
+speculative 4   0.8   128   37.00     4.74    0.524   
+baseline    -   0.8   96    78.04     0.55    -       
+speculative 1   0.8   96    64.91     1.25    0.757   
+speculative 2   0.8   96    55.51     3.02    0.675   
+speculative 4   0.8   96    41.60     3.88    0.560   
+speculative 6   0.8   96    31.33     1.61    0.409   
+speculative 8   0.8   96    34.54     5.80    0.369   
+speculative 10  0.8   96    30.78     7.35    0.288   
+speculative 12  0.8   96    27.57     5.23    0.256   
+======================================================================

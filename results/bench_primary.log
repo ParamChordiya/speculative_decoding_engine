@@ -1,0 +1,49 @@
+Loading model pair (config='primary')...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:00,  2.40it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 663.80it/s]
+Running baseline (30 prompts, 2 warmup)...
+  [primary/baseline] 5/30 prompts
+  [primary/baseline] 10/30 prompts
+  [primary/baseline] 15/30 prompts
+  [primary/baseline] 20/30 prompts
+  [primary/baseline] 25/30 prompts
+  [primary/baseline] 30/30 prompts
+Running speculative K=4 (30 prompts, 2 warmup)...
+  [primary/K=4] 5/30 prompts
+  [primary/K=4] 10/30 prompts
+  [primary/K=4] 15/30 prompts
+  [primary/K=4] 20/30 prompts
+  [primary/K=4] 25/30 prompts
+  [primary/K=4] 30/30 prompts
+Running K-sweep over [1, 2, 4, 6, 8, 10, 12] (10 prompts, 96 max_tokens)...
+  [primary_sweep/baseline] 5/10 prompts
+  [primary_sweep/baseline] 10/10 prompts
+  [primary_sweep/K=1] 5/10 prompts
+  [primary_sweep/K=1] 10/10 prompts
+  [primary_sweep/K=2] 5/10 prompts
+  [primary_sweep/K=2] 10/10 prompts
+  [primary_sweep/K=4] 5/10 prompts
+  [primary_sweep/K=4] 10/10 prompts
+  [primary_sweep/K=6] 5/10 prompts
+  [primary_sweep/K=6] 10/10 prompts
+  [primary_sweep/K=8] 5/10 prompts
+  [primary_sweep/K=8] 10/10 prompts
+  [primary_sweep/K=10] 5/10 prompts
+  [primary_sweep/K=10] 10/10 prompts
+  [primary_sweep/K=12] 5/10 prompts
+  [primary_sweep/K=12] 10/10 prompts
+Rebuilding results/summary.json...
+
+======================================================================
+mode        K   T     max_toktok/s     std     accept  
+----------------------------------------------------------------------
+baseline    -   0.8   128   73.46     6.25    -       
+speculative 4   0.8   128   24.44     3.10    0.534   
+baseline    -   0.8   96    78.23     0.85    -       
+speculative 1   0.8   96    46.02     1.70    0.760   
+speculative 2   0.8   96    35.37     1.57    0.655   
+speculative 4   0.8   96    24.19     2.66    0.533   
+speculative 6   0.8   96    16.37     2.02    0.393   
+speculative 8   0.8   96    15.17     1.84    0.323   
+speculative 10  0.8   96    12.65     1.78    0.274   
+speculative 12  0.8   96    14.19     2.44    0.323   
+======================================================================

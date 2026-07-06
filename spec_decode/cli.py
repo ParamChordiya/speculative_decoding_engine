@@ -27,7 +27,7 @@ from typing import Optional
 
 import click
 
-_CONFIGS = ("primary", "all_gguf", "hf_only")
+_CONFIGS = ("primary", "all_gguf", "hf_only", "stretch_7b")
 
 # Fixed so results are reproducible run-to-run (CLAUDE.md convention 1: an
 # explicit torch.Generator seed everywhere sampling happens); not a reported
