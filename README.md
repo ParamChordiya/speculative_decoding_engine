@@ -27,7 +27,7 @@ of them traces to a JSON file under [`results/`](results/).
 
 | Config (draft → target) | Baseline | Speculative | Speedup |
 |---|---|---|---|
-| **mixed_3b**: Qwen2.5-0.5B q8 (llama.cpp) → Qwen2.5-3B fp16 (MPS) | 16.9 tok/s | **27.2 tok/s** (K=6) | **1.61×** |
+| **mixed_3b**: Qwen2.5-0.5B q8 (llama.cpp) → Qwen2.5-3B fp16 (MPS) | 16.8 tok/s | **27.2 tok/s** (K=6) | **1.61×** |
 | **mixed**: same draft → Qwen2.5-1.5B fp16 (MPS) | 28.1 tok/s | 43.0 tok/s (K=4) | 1.53× |
 | primary: 0.5B HF fp16 (MPS) → 1.5B q4_k_m (Metal) | 73.5 tok/s | 24.4 tok/s (K=4) | 0.33× |
 | stretch_7b: 0.5B q8 → 7B q4_k_m (both llama.cpp Metal) | 23.2 tok/s | 12.0 tok/s (K=4) | 0.52× |
@@ -42,7 +42,7 @@ per-position decay the method predicts (see `results/figures/acceptance_by_posit
 2. *Verification must actually be parallel.* llama.cpp's Metal path uses mat-vec kernels for
    batches of 2–7, re-reading all weights per position: a 5-token verify pass on the 7B
    target costs 165 ms vs 51 ms for 2 tokens (measured; kernel switch at batch ≥ 8 flattens
-   it to ~141 ms). Speculative decoding's "one cheap verify pass" premise does not hold
+   it to ~141 ms — derived from the run JSONs in `results/verify_batch_scaling.json`). Speculative decoding's "one cheap verify pass" premise does not hold
    there. Torch-MPS GEMM *is* batch-parallel (batch-5 = 1.29× batch-1), which is why the
    mixed configs win. On CUDA (the standard deployment target), batched verification is
    parallel-efficient — see the Colab runner below for the 8B headline setup.

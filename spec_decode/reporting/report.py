@@ -49,7 +49,11 @@ these files -- nothing here is hardcoded (CLAUDE.md convention).
    splits "speedups" into headline vs sweep groups purely from that signal,
    so it never has to guess at a config_name naming convention.
 
-3. ``results/equivalence.json`` -- the model correctness gate verdict::
+3. ``results/equivalence.json`` -- the model correctness gate verdict. Two
+   key layouts are accepted (``_section_equivalence`` reads either): the flat
+   one below, and the nested one ``scripts/run_gate.py`` actually writes
+   (``kl_sym`` for symmetric KL; ``n_tokens: {speculative, baseline}``;
+   ``greedy: {all_match, ...}``)::
 
        {
          "chi2": float, "dof": int, "p_value": float, "symmetric_kl": float,
@@ -261,15 +265,27 @@ def _section_equivalence(equivalence: Optional[dict]) -> list[str]:
 
     verdict = equivalence.get("pass")
     verdict_str = "PASS" if verdict else ("FAIL" if verdict is not None else "n/a")
+
+    # Tolerate both equivalence.json schemas: the flat one documented in this
+    # module's docstring and the nested one scripts/run_gate.py actually writes
+    # (symmetric_kl/kl_sym; n_tokens_* flat vs n_tokens.{speculative,baseline};
+    # greedy_exact_match vs greedy.all_match). plots.py does the same for kl.
+    kl = equivalence.get("symmetric_kl", equivalence.get("kl_sym"))
+    n_tokens = equivalence.get("n_tokens") or {}
+    n_spec = equivalence.get("n_tokens_speculative", n_tokens.get("speculative", "n/a"))
+    n_base = equivalence.get("n_tokens_baseline", n_tokens.get("baseline", "n/a"))
+    greedy = equivalence.get("greedy_exact_match")
+    if greedy is None:
+        greedy = (equivalence.get("greedy") or {}).get("all_match")
+
     lines.append("| Metric | Value |")
     lines.append("|---|---|")
     lines.append(f"| chi2 | {_fmt(equivalence.get('chi2'))} |")
     lines.append(f"| dof | {equivalence.get('dof', 'n/a')} |")
     lines.append(f"| p-value | {_fmt(equivalence.get('p_value'), nd=4)} |")
-    lines.append(f"| symmetric KL | {_fmt(equivalence.get('symmetric_kl'), nd=6)} |")
-    lines.append(f"| tokens (speculative) | {equivalence.get('n_tokens_speculative', 'n/a')} |")
-    lines.append(f"| tokens (baseline) | {equivalence.get('n_tokens_baseline', 'n/a')} |")
-    greedy = equivalence.get("greedy_exact_match")
+    lines.append(f"| symmetric KL | {_fmt(kl, nd=6)} |")
+    lines.append(f"| tokens (speculative) | {n_spec} |")
+    lines.append(f"| tokens (baseline) | {n_base} |")
     greedy_str = "exact match" if greedy else ("MISMATCH" if greedy is not None else "n/a")
     lines.append(f"| greedy (T=0) exact-match | {greedy_str} |")
     lines.append("")

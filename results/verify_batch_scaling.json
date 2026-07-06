@@ -1,0 +1,70 @@
+{
+  "description": "llama.cpp Metal (q4_k_m 7B target) verify-pass latency by batch size, derived from the stretch_7b run JSONs. Near-linear growth for batches 2..7 (mat-vec kernels re-read weights per position); flattens at batch >= 8 (mat-mat kernel path).",
+  "derivation": "aggregate.time_split.verify_s / total iterations, per run",
+  "rows": [
+    {
+      "run_id": "stretch_7b_sweep_speculative_K1_T0.8_20260706T211043Z",
+      "K": 1,
+      "verify_batch_tokens": 2,
+      "rounds": 452,
+      "verify_ms_per_round": 51.0,
+      "draft_ms_per_round": 9.1
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K2_T0.8_20260706T211043Z",
+      "K": 2,
+      "verify_batch_tokens": 3,
+      "rounds": 365,
+      "verify_ms_per_round": 74.7,
+      "draft_ms_per_round": 17.7
+    },
+    {
+      "run_id": "stretch_7b_speculative_K4_T0.8_20260706T211043Z",
+      "K": 4,
+      "verify_batch_tokens": 5,
+      "rounds": 1055,
+      "verify_ms_per_round": 164.6,
+      "draft_ms_per_round": 34.0
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K4_T0.8_20260706T211043Z",
+      "K": 4,
+      "verify_batch_tokens": 5,
+      "rounds": 291,
+      "verify_ms_per_round": 164.9,
+      "draft_ms_per_round": 33.9
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K6_T0.8_20260706T211043Z",
+      "K": 6,
+      "verify_batch_tokens": 7,
+      "rounds": 269,
+      "verify_ms_per_round": 218.5,
+      "draft_ms_per_round": 50.5
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K8_T0.8_20260706T211043Z",
+      "K": 8,
+      "verify_batch_tokens": 9,
+      "rounds": 254,
+      "verify_ms_per_round": 140.9,
+      "draft_ms_per_round": 67.2
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K10_T0.8_20260706T211043Z",
+      "K": 10,
+      "verify_batch_tokens": 11,
+      "rounds": 257,
+      "verify_ms_per_round": 141.3,
+      "draft_ms_per_round": 84.3
+    },
+    {
+      "run_id": "stretch_7b_sweep_speculative_K12_T0.8_20260706T211043Z",
+      "K": 12,
+      "verify_batch_tokens": 13,
+      "rounds": 246,
+      "verify_ms_per_round": 142.3,
+      "draft_ms_per_round": 100.6
+    }
+  ]
+}

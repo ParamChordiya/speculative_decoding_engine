@@ -123,5 +123,6 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 - [x] README (measured headline: 1.61×@K=6 mixed_3b, gate p=0.9756 + greedy 5/5) + report.md + Colab script
 - [x] CLI streaming demo verified end-to-end (found+fixed on_token arg-order bug in cli.py; stop-token no longer rendered)
 - [x] Pin exact deps (torch 2.12.1 / transformers 5.13.0 / llama-cpp-python 0.3.33 ...)
-- [~] Fresh-venv `pip install -e .` check — running
-- [ ] Review pass (opus) → REVIEW.md → re-run gate → final commit + report
+- [x] Fresh-venv `pip install -e .` check — PASS (clean install, imports from neutral cwd, `spec-decode --help` works)
+- [x] Review pass (opus) → REVIEW.md: 1 MEDIUM (report/gate schema drift — fixed), 2 LOW (README rounding — fixed; verify-latency traceability — closed via results/verify_batch_scaling.json). Paper-conformance PASS (exact); gate design judged sound; number traceability PASS. No engine code changed, so equivalence.json (p=0.9756) remains the valid gate artifact; all test suites re-verified (106 fast + 16 reporting + 7 slow).
+- [x] Final commit + closing report

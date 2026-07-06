@@ -105,10 +105,10 @@ Config: `stretch_7b_sweep`  (T=0.8, max_tokens=96)
 | chi2 | 162.54 |
 | dof | 200 |
 | p-value | 0.9756 |
-| symmetric KL | n/a |
-| tokens (speculative) | n/a |
-| tokens (baseline) | n/a |
-| greedy (T=0) exact-match | n/a |
+| symmetric KL | 0.471103 |
+| tokens (speculative) | 9209 |
+| tokens (baseline) | 9214 |
+| greedy (T=0) exact-match | exact match |
 
 **Overall verdict: PASS**
 
