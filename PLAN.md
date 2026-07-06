@@ -100,9 +100,9 @@ If the gate fails: stop feature work, escalate to opus-class debug, fix sampling
 
 - [x] Probe machine, git init, scaffold dirs
 - [x] PLAN.md
-- [ ] interfaces.py written + frozen
-- [ ] Env setup + weight downloads (background)
-- [ ] Wave A: Block 3 sampling (opus) ∥ Block 1 models (sonnet)
+- [x] interfaces.py written + frozen
+- [~] Env setup + weight downloads (background, running)
+- [~] Wave A: Block 3 sampling (opus) ∥ Block 1 models (sonnet) — launched
 - [ ] Wave B: Block 2 core loop (opus)
 - [ ] Wave C: Block 4 benchmark (sonnet) ∥ Block 5 CLI/reporting (sonnet)
 - [ ] Validation checkpoints (models loaded; K=4 demo run)
