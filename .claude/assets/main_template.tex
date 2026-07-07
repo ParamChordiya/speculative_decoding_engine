@@ -1,0 +1,110 @@
+% ============================================================
+% Research paper template — Overleaf-ready, arXiv-preprint default.
+% Swap the documentclass/style for the target venue (see references/venues.md).
+% Author pre-filled: Param Chordiya.
+% ============================================================
+\documentclass[11pt]{article}
+
+% --- Geometry & fonts ---
+\usepackage[margin=1in]{geometry}
+\usepackage{times}            % or newtx for nicer serif on Overleaf
+\usepackage{microtype}
+
+% --- Math ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[ruled,vlined]{algorithm2e}
+
+% --- Tables & figures ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{tikz}             % for the architecture diagram
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+% --- References & links ---
+\usepackage[numbers,sort&compress]{natbib}   % switch to authoryear for arXiv/ICLR feel
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+% --- Theorem environments for proof sketches ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+% --- Palette (match figures; see references/figures.md) ---
+\definecolor{acc}{HTML}{2C6E8F}
+\definecolor{warm}{HTML}{E07B39}
+
+\title{\bfseries TITLE HERE:\\ A Specific, Technical, Non-Hyperbolic Title}
+
+\author{
+  Param Chordiya\\
+  Independent Researcher\\   % or UC San Diego / 7-Eleven Inc. per the user
+  \texttt{param1111.chordiya@gmail.com}
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% 150-250 words. Problem -> approach -> single honest headline result WITH scope
+% -> correctness/validity guarantee. No citations, no hype. See references/voice.md.
+\end{abstract}
+
+% \textbf{Keywords:} k1, k2, k3
+
+\section{Introduction}
+% Concrete problem + mechanism of difficulty; the key idea in 2-3 sentences;
+% explicit \textbf{contributions} as a bulleted list. No overclaiming.
+
+\section{Background and Related Work}
+% Enough background to follow the method; honest positioning vs. real (verified) prior work.
+
+\section{Method}
+% Notation table; precise algorithm (algorithm2e); labeled proof sketch with assumptions;
+% the WHY behind each non-obvious choice. Typeset all equations fresh.
+
+\section{Implementation}
+% Architecture with the regenerated diagram (\ref{fig:arch}); reproduction-critical details.
+\begin{figure}[t]
+  \centering
+  % \input{figures/architecture.tex}  % TikZ, or \includegraphics{figures/architecture.pdf}
+  \caption{System architecture: what it shows and what to conclude.}
+  \label{fig:arch}
+\end{figure}
+
+\section{Experimental Setup}
+% Models, data/prompt set (counts), hardware (which machine ran what), seeds, warm-up,
+% precise metric definitions.
+
+\section{Results}
+% Headline table first (real numbers), then each figure with analysis. Report negatives too.
+\begin{table}[t]
+  \centering
+  \caption{Baseline vs.\ method. All values from the project's own result artifacts.}
+  \label{tab:main}
+  \begin{tabular}{lcc}
+    \toprule
+    Metric & Baseline & Ours \\
+    \midrule
+    Tokens/sec & -- & -- \\
+    Speedup & $1\times$ & --$\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}
+% Why the results are what they are (mechanism); specific, honest limitations; threats to validity.
+
+\section{Conclusion and Future Work}
+% One tight paragraph of what was shown; concrete, credible next steps.
+
+\section*{Originality Note}
+% Prose is original; empirical results come from this project's own runs; all external
+% ideas are cited; AI assistance is not obscured.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

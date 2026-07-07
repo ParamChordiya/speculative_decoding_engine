@@ -1,0 +1,151 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cai et~al.(2024)Cai, Li, Geng, Peng, Lee, Chen, and
+  Dao]{cai2024medusa}
+Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng, Jason~D. Lee, Deming Chen,
+  and Tri Dao.
+\newblock Medusa: Simple llm inference acceleration framework with multiple
+  decoding heads.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, volume 235 of \emph{Proceedings of Machine Learning
+  Research}, pages 5209--5235. PMLR, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.10774}.
+
+\bibitem[Chen et~al.(2023)Chen, Borgeaud, Irving, Lespiau, Sifre, and
+  Jumper]{chen2023accelerating}
+Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau,
+  Laurent Sifre, and John Jumper.
+\newblock Accelerating large language model decoding with speculative sampling.
+\newblock \emph{arXiv preprint arXiv:2302.01318}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.01318}.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock Qlora: Efficient finetuning of quantized llms.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, pages 10088--10115, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.14314}.
+
+\bibitem[Frantar et~al.(2023)Frantar, Ashkboos, Hoefler, and
+  Alistarh]{frantar2023gptq}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh.
+\newblock Gptq: Accurate post-training quantization for generative pre-trained
+  transformers.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations (ICLR)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2210.17323}.
+
+\bibitem[Gerganov and {llama.cpp contributors}(2023)]{gerganov2023llamacpp}
+Georgi Gerganov and {llama.cpp contributors}.
+\newblock llama.cpp: Llm inference in c/c++.
+\newblock GitHub repository, 2023.
+\newblock URL \url{https://github.com/ggml-org/llama.cpp}.
+\newblock ggml tensor library and GGUF model format.
+
+\bibitem[Grattafiori et~al.(2024)]{grattafiori2024llama3}
+Aaron Grattafiori et~al.
+\newblock The llama 3 herd of models.
+\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.21783}.
+
+\bibitem[Hinton et~al.(2015)Hinton, Vinyals, and Dean]{hinton2015distilling}
+Geoffrey Hinton, Oriol Vinyals, and Jeff Dean.
+\newblock Distilling the knowledge in a neural network.
+\newblock \emph{arXiv preprint arXiv:1503.02531}, 2015.
+\newblock URL \url{https://arxiv.org/abs/1503.02531}.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023efficient}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  pagedattention.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP)}. ACM, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.06180}.
+
+\bibitem[Leviathan et~al.(2023)Leviathan, Kalman, and
+  Matias]{leviathan2023fast}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning (ICML)}, volume 202 of \emph{Proceedings of Machine Learning
+  Research}, pages 19274--19286. PMLR, 2023.
+\newblock URL \url{https://arxiv.org/abs/2211.17192}.
+
+\bibitem[Lin et~al.(2024)Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan,
+  and Han]{lin2024awq}
+Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang,
+  Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han.
+\newblock Awq: Activation-aware weight quantization for llm compression and
+  acceleration.
+\newblock In \emph{Proceedings of Machine Learning and Systems (MLSys)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2306.00978}.
+
+\bibitem[{Qwen Team}(2024{\natexlab{a}})]{qwen2024qwen25}
+{Qwen Team}.
+\newblock Qwen2.5 technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2412.15115}.
+
+\bibitem[{Qwen Team}(2024{\natexlab{b}})]{qwen2024qwen25_05b}
+{Qwen Team}.
+\newblock Qwen2.5-0.5b-instruct.
+\newblock Hugging Face model card, 2024{\natexlab{b}}.
+\newblock URL \url{https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct}.
+
+\bibitem[{Qwen Team}(2024{\natexlab{c}})]{qwen2024qwen25_15b}
+{Qwen Team}.
+\newblock Qwen2.5-1.5b-instruct.
+\newblock Hugging Face model card, 2024{\natexlab{c}}.
+\newblock URL \url{https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct}.
+
+\bibitem[{Qwen Team}(2024{\natexlab{d}})]{qwen2024qwen25_3b}
+{Qwen Team}.
+\newblock Qwen2.5-3b-instruct.
+\newblock Hugging Face model card, 2024{\natexlab{d}}.
+\newblock URL \url{https://huggingface.co/Qwen/Qwen2.5-3B-Instruct}.
+
+\bibitem[{Qwen Team}(2024{\natexlab{e}})]{qwen2024qwen25_7b}
+{Qwen Team}.
+\newblock Qwen2.5-7b-instruct.
+\newblock Hugging Face model card, 2024{\natexlab{e}}.
+\newblock URL \url{https://huggingface.co/Qwen/Qwen2.5-7B-Instruct}.
+
+\bibitem[Stern et~al.(2018)Stern, Shazeer, and Uszkoreit]{stern2018blockwise}
+Mitchell Stern, Noam Shazeer, and Jakob Uszkoreit.
+\newblock Blockwise parallel decoding for deep autoregressive models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~31, pages 10107--10116, 2018.
+\newblock URL \url{https://arxiv.org/abs/1811.03115}.
+
+\bibitem[Yu et~al.(2022)Yu, Jeong, Kim, Kim, and Chun]{yu2022orca}
+Gyeong-In Yu, Joo~Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun.
+\newblock Orca: A distributed serving system for transformer-based generative
+  models.
+\newblock In \emph{16th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, pages 521--538. USENIX Association, 2022.
+\newblock URL \url{https://www.usenix.org/conference/osdi22/presentation/yu}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Wang, Li, Shou, Chen, Chen, and
+  Mehrotra]{zhang2023draft}
+Jun Zhang, Jue Wang, Huan Li, Lidan Shou, Ke~Chen, Gang Chen, and Sharad
+  Mehrotra.
+\newblock Draft \& verify: Lossless large language model acceleration via
+  self-speculative decoding.
+\newblock \emph{arXiv preprint arXiv:2309.08168}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.08168}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Zeng, Wang, and Lu]{zhang2024tinyllama}
+Peiyuan Zhang, Guangtao Zeng, Tianduo Wang, and Wei Lu.
+\newblock Tinyllama: An open-source small language model.
+\newblock \emph{arXiv preprint arXiv:2401.02385}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.02385}.
+
+\end{thebibliography}
